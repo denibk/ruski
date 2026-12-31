@@ -236,6 +236,7 @@ main:has(> .razgovor) { padding: 0; }
 .replike .ja p { color: var(--bledo); }
 .rec-dugme { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .rec-dugme:hover { text-decoration: underline dotted; text-underline-offset: 0.25em; }
+.prekini { justify-content: center; min-height: 3.25rem; }
 .pomoc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
 .pomoc button {
   min-height: 3rem;
@@ -269,6 +270,34 @@ main:has(> .razgovor) { padding: 0; }
 .kartica section { display: grid; justify-items: start; gap: 0.35rem; }
 .kartica-rec { font-size: 1.9rem; line-height: 1.2; }
 
+/* Lekcije i priče */
+.spisak { margin: 0; padding: 0; list-style: none; background: var(--list); border-radius: 6px; overflow: hidden; }
+.spisak li + li { border-top: 1px solid var(--linija); }
+.spisak a { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 0.75rem 1rem; color: inherit; text-decoration: none; }
+.spisak a:hover { background: color-mix(in srgb, var(--korice) 7%, transparent); }
+.spisak a:focus-visible { outline-offset: -2px; }
+.spisak a > :first-child { font-size: 1.1rem; }
+.spisak a > .sporedno { grid-column: 1; }
+.stanje-stavke { grid-area: 1 / 2 / 3; align-self: center; color: var(--bledo); font-size: 0.92rem; }
+.stanje-stavke.sledeca { color: var(--korice); font-weight: 500; }
+.gradivo { display: grid; gap: 1.75rem; max-width: 42rem; }
+.gradivo header, .gradivo section { display: grid; gap: 0.6rem; }
+.parovi { display: grid; margin: 0; background: var(--list); border-radius: 6px; }
+.parovi > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; align-items: baseline; padding: 0.55rem 1rem; }
+.parovi > div + div { border-top: 1px solid var(--linija); }
+.parovi dd { margin: 0; color: var(--bledo); }
+.zadatak { min-width: 0; margin: 0; padding: 0; border: 0; }
+.zadatak legend { padding: 0 0 0.5rem; }
+.zadatak > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.zadatak button { min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 1px solid var(--linija); border-radius: 6px; background: var(--list); color: inherit; font: inherit; cursor: pointer; }
+.zadatak button:disabled { cursor: default; }
+.zadatak button.tacno { border-color: var(--korice); box-shadow: inset 0 0 0 1px var(--korice); }
+.zadatak button.netacno { border-color: var(--opasno); text-decoration: line-through; }
+.zadatak > p { min-height: 1.5rem; font-size: 0.92rem; }
+.zadatak > p.tacno { color: var(--korice); }
+.gradivo .prica { gap: 1.1rem; }
+.prica p:first-child { font-size: 1.2rem; line-height: 1.75; }
+
 @media (max-width: 44rem) {
   .reci, .reci tbody { display: block; }
   .reci thead { display: none; }
@@ -299,4 +328,5 @@ main:has(> .razgovor) { padding: 0; }
     border-top: 1px solid var(--linija);
     background: var(--podloga);
   }
+  .vrh nav a { padding-inline: 0.35rem; font-size: 0.92rem; }
 }

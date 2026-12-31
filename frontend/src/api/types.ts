@@ -47,7 +47,7 @@ export interface Word extends WordSummary {
   lemma: string;
   accented_variants: string[];
   learned_on: string | null;
-  source: "škola" | "razgovor" | "ručno";
+  source: "škola" | "razgovor" | "lekcija" | "priča" | "ručno";
   example_ru: string | null;
   example_sr: string | null;
   note: string | null;
@@ -123,15 +123,16 @@ export interface Situation {
 }
 
 export interface StartRequest {
-  mode: "vodi" | "slobodno" | "uloga";
+  mode: "vodi" | "slobodno" | "uloga" | "prica";
   situation?: string;
+  story?: string;
   over_limit?: boolean;
 }
 
 export interface Started {
   id: number;
+  title: string;
   reason: string;
-  situation: Situation | null;
   connection: Connection;
   remaining_seconds: number;
   paid: boolean;
@@ -154,6 +155,9 @@ export interface Home {
   paid: boolean;
   has_key: boolean;
   last_conversation: number | null;
+  /** Null kad je sve završeno. */
+  next_lesson: { id: string; title: string } | null;
+  next_story: { id: string; title: string } | null;
 }
 
 export interface SavedConversation {

@@ -1,7 +1,11 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Forms } from "../api/types.ts";
-import { type KnownWord, makePlan, SITUATIONS } from "./plan.ts";
-import { detectConjugation, fold, validateText, validateWord } from "./provera.ts";
+import { Izvor } from "../podaci/izvor.ts";
+import { LESSONS, STORIES } from "./gradivo.ts";
+import { instruction, type KnownWord, makePlan } from "./plan.ts";
+import { countVowels, detectConjugation, fold, tokens, validateText, validateWord } from "./provera.ts";
+import { SITUATIONS } from "./situacije.ts";
 import { cost, parseGemini } from "./trosak.ts";
 
 const codes = (issues: { code: string }[]) => issues.map(({ code }) => code);
@@ -112,5 +116,43 @@ describe("trošak", () => {
     expect(parseGemini({ promptTokenCount: 50, responseTokenCount: 5 })).toEqual({ ...zero, input_audio: 50, output_audio: 5 });
     expect(cost([zero], "nepoznat")).toBeNull();
     expect(cost([{ ...zero, output_audio: 1e6 }], "gemini-live-1")).toBeCloseTo(12 * 0.88);
+  });
+});
+
+describe("lekcije i priče", () => {
+  const izvor = new Izvor(async (name) => readFileSync(new URL(`../../public/izvor/${name}`, import.meta.url), "utf8"));
+  // Imena i nekoliko reči kojih izvor nema. Pregledane su ručno.
+  const REVIEWED = new Set(["ив*а*н", "с*е*рбии", "*а*нна", "*а*нне", "б*а*рсик", "м*а*ша", "с*а*ша", "одн*у*", "нег*о*", "зач*е*м", "удивл*ё*нно", "м*я*у"]);
+
+  const lessonTexts = LESSONS.flatMap(({ text, words, examples, quiz }) => [
+    ...text, ...words.map(([ru]) => ru), ...examples.map(([ru]) => ru), ...quiz.flatMap((q) => [q.question, q.options[0]!]),
+  ]); // prettier-ignore
+  const storyTexts = STORIES.flatMap(({ title, text }) => [title, ...text.map(([ru]) => ru)]);
+
+  it("svaka ruska reč ima akcenat koji postoji u izvoru", async () => {
+    const wrong: string[] = [];
+    for (const word of new Set([...lessonTexts, ...storyTexts].flatMap(tokens).map((word) => word.toLowerCase()))) {
+      if (countVowels(word) <= 1 ? word.includes("*") : validateWord(word).length > 0) wrong.push(word);
+      else if (countVowels(word) > 1 && !REVIEWED.has(word) && !(await izvor.form(word))?.options.includes(word)) wrong.push(word);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it("svaka situacija ima lekciju, a zadaci imaju različite odgovore", () => {
+    for (const lesson of LESSONS) {
+      expect(lesson.topic, lesson.id).toBeTruthy();
+      for (const { options, question } of lesson.quiz) expect(new Set(options).size, question).toBe(3);
+    }
+    expect(new Set(STORIES.map(({ id }) => id)).size).toBe(STORIES.length);
+  });
+
+  it("tutor dobija reči iz završene lekcije i ceo tekst priče", () => {
+    const role = { mode: "uloga", situation: "kasa" } as const;
+    expect(makePlan(role, [], new Map()).words).toEqual([]);
+    expect(makePlan(role, [], new Map(), { lessons: ["kasa"], stories: [] }).words[0]!.translation).toBe("prodavnica");
+    const text = instruction(makePlan({ mode: "prica", story: "jabuke" }, [], new Map()), "prica");
+    expect(text).toContain("Старик сажал яблони.");
+    expect(text).not.toContain("*");
+    expect(() => makePlan({ mode: "prica", story: "nema" }, [], new Map())).toThrow();
   });
 });

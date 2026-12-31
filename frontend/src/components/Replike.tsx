@@ -21,7 +21,7 @@ export function Replike({ turns }: Props) {
           </li>
         ))}
       </ol>
-      {word && <KarticaReci key={word} word={word} onClose={() => setWord(null)} />}
+      {word && <KarticaReci key={word} word={word} source="razgovor" onClose={() => setWord(null)} />}
     </>
   );
 }

@@ -30,6 +30,10 @@ const setupFor = (instruction: string, handle: string | null) => ({
   systemInstruction: { parts: [{ text: instruction }] },
   inputAudioTranscription: { languageCodes: LANGUAGES },
   outputAudioTranscription: { languageCodes: LANGUAGES },
+  // Šum u sobi ne sme da se računa kao govor. Pola sekunde pre govora se čuva, da se reč ne odseče.
+  realtimeInputConfig: {
+    automaticActivityDetection: { startOfSpeechSensitivity: "START_SENSITIVITY_LOW", prefixPaddingMs: 500 },
+  },
   sessionResumption: handle ? { handle } : {},
   // Najstariji zvuk se zaboravlja, a uputstvo sa planom i zapisnikom uvek ostaje.
   contextWindowCompression: {

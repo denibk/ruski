@@ -89,6 +89,14 @@ export function Razgovor() {
         {state.remaining <= WARNING_SECONDS && (
           <p className="upozorenje">Do dnevnog limita ostaje {clock(Math.max(0, state.remaining))}.</p>
         )}
+        <button
+          type="button"
+          className="dugme prekini"
+          disabled={state.phase !== "govorim"}
+          onClick={() => conversation.interrupt()}
+        >
+          Prekini tutora
+        </button>
         {asking ? (
           <form className="pitanje" onSubmit={ask}>
             <input

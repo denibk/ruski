@@ -11,8 +11,10 @@ function setup(remaining = 1800) {
   const sessions: { events: VoiceEvents; sent: string[]; notes: string[]; closed: boolean }[] = [];
   const saved: Progress[] = [];
   let playing = false;
+  let microphone = (_pcm: ArrayBuffer) => {};
+  const heard: number[] = [];
   const audio = {
-    open: vi.fn(async () => {}),
+    open: vi.fn(async (onChunk: (pcm: ArrayBuffer) => void) => void (microphone = onChunk)),
     play: vi.fn(() => void (playing = true)),
     flush: vi.fn(() => void (playing = false)),
     isPlaying: () => playing,
@@ -20,7 +22,7 @@ function setup(remaining = 1800) {
     close: vi.fn(),
   } satisfies AudioIO;
   const backend = {
-    start: vi.fn(async () => ({ id: 7, reason: "zato", situation: null, connection, remaining_seconds: remaining, paid: true })),
+    start: vi.fn(async () => ({ id: 7, title: "Čas", reason: "zato", connection, remaining_seconds: remaining, paid: true })),
     resume: vi.fn(async (_id: number, _handle: string | null) => connection),
     progress: vi.fn(async (_id: number, progress: Progress) => {
       saved.push(progress);
@@ -34,7 +36,7 @@ function setup(remaining = 1800) {
       const session = { events, sent: [] as string[], notes: [] as string[], closed: false };
       sessions.push(session);
       return {
-        sendAudio: () => {},
+        sendAudio: (pcm) => void heard.push(new Int16Array(pcm)[0]!),
         sendText: (text) => void session.sent.push(text),
         remember: (text) => void session.notes.push(text),
         close: () => void (session.closed = true),
@@ -42,7 +44,12 @@ function setup(remaining = 1800) {
     },
     audio,
   );
-  return { conversation, sessions, saved, audio, backend, stopPlaying: () => void (playing = false) };
+  /** Šta je od glasnog zvuka iz mikrofona stiglo do modela. */
+  const speak = () => {
+    microphone(new Int16Array([900]).buffer);
+    return heard.at(-1);
+  };
+  return { speak, conversation, sessions, saved, audio, backend, stopPlaying: () => void (playing = false) };
 }
 
 beforeEach(() => void vi.useFakeTimers());
@@ -58,11 +65,57 @@ describe("razgovor", () => {
     t.sessions[0]!.events.onAudio(pcm);
     expect(t.conversation.getState().phase).toBe("govorim");
     t.stopPlaying();
+    t.sessions[0]!.events.onGenerated();
     await vi.advanceTimersByTimeAsync(1000);
     expect(t.conversation.getState().phase).toBe("slušam");
   });
 
-  it("upadanje u reč odmah gasi zvuk", async () => {
+  it("dok tutor govori mikrofon šalje tišinu, a otvara se čim završi", async () => {
+    const t = setup();
+    await t.conversation.start({ mode: "vodi" });
+    const { events } = t.sessions[0]!;
+    events.onReady();
+    expect(t.speak()).toBe(900);
+    events.onAudio(pcm);
+    expect(t.speak()).toBe(0);
+    t.stopPlaying(); // pauza u mreži, odgovor još nije ceo
+    expect(t.speak()).toBe(0);
+    events.onGenerated();
+    expect(t.speak()).toBe(900);
+    expect(t.conversation.getState().phase).toBe("slušam");
+  });
+
+  it("dugme prekida tutora, a ostatak tog odgovora se ne pušta", async () => {
+    const t = setup();
+    await t.conversation.start({ mode: "vodi" });
+    const { events } = t.sessions[0]!;
+    events.onReady();
+    events.onAudio(pcm);
+    t.conversation.interrupt();
+    expect(t.audio.flush).toHaveBeenCalled();
+    events.onAudio(pcm);
+    expect(t.audio.play).toHaveBeenCalledTimes(1);
+    expect(t.speak()).toBe(900);
+    events.onInterrupted(); // Gemini čuje mene
+    events.onAudio(pcm);
+    expect(t.audio.play).toHaveBeenCalledTimes(2);
+    events.onTurnComplete();
+    t.conversation.interrupt(); // odgovor je već ceo, pa sledeći mora da se čuje
+    events.onAudio(pcm);
+    expect(t.audio.play).toHaveBeenCalledTimes(3);
+  });
+
+  it("mikrofon ne ostaje zatvoren ako kraj odgovora ne stigne", async () => {
+    const t = setup();
+    await t.conversation.start({ mode: "vodi" });
+    t.sessions[0]!.events.onReady();
+    t.sessions[0]!.events.onAudio(pcm);
+    t.stopPlaying();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(t.speak()).toBe(900);
+  });
+
+  it("prekid koji javi Gemini odmah gasi zvuk", async () => {
     const t = setup();
     await t.conversation.start({ mode: "vodi" });
     t.sessions[0]!.events.onReady();

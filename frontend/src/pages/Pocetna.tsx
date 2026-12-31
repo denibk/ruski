@@ -1,26 +1,13 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router";
-import { ApiError, api } from "../api/client.ts";
-import type { StartRequest } from "../api/types.ts";
+import { Link } from "react-router";
+import { api } from "../api/client.ts";
+import { Ruski } from "../components/Ruski.tsx";
+import { usePocetak } from "../components/usePocetak.tsx";
 import { useLoad } from "../lib/useLoad.ts";
 import { euros, minutes } from "../lib/words.ts";
-import { conversation, useConversation } from "../voice/index.ts";
 
 export function Pocetna() {
-  const navigate = useNavigate();
   const { data: home, error } = useLoad("pocetna", api.home);
-  const { phase } = useConversation();
-  const [failure, setFailure] = useState<{ message: string; retry: StartRequest | null } | null>(null);
-  const starting = phase === "povezivanje";
-
-  // Poziva se pravo iz klika, jer iPhone samo tada dozvoljava zvuk.
-  const start = async (request: StartRequest) => {
-    setFailure(null);
-    const error = await conversation.start(request);
-    if (!error) return navigate("/razgovor");
-    const limit = error instanceof ApiError && (error.code === "dnevni" || error.code === "mesečni");
-    setFailure({ message: error.message, retry: limit ? { ...request, over_limit: true } : null });
-  };
+  const { start, starting, problem } = usePocetak();
 
   const naTelefonu = matchMedia("(pointer: coarse)").matches && !matchMedia("(display-mode: standalone)").matches;
   const groups = home ? [...new Set(home.situations.map((situation) => situation.group))] : [];
@@ -54,16 +41,7 @@ export function Pocetna() {
         <button type="button" className="tiho" disabled={starting || !home?.has_key} onClick={() => start({ mode: "slobodno" })}>
           Slobodan razgovor, ja biram temu
         </button>
-        {failure && (
-          <div className="greska" role="alert">
-            <p>{failure.message}</p>
-            {failure.retry && (
-              <button type="button" className="tiho" onClick={() => start(failure.retry!)}>
-                Ipak počni razgovor
-              </button>
-            )}
-          </div>
-        )}
+        {problem}
         {error && (
           <p className="greska" role="alert">
             {error}
@@ -78,6 +56,29 @@ export function Pocetna() {
             {home.word_count % 10 === 1 && home.word_count % 100 !== 11 ? "reč" : "reči"}.{" "}
             {home.last_conversation && <Link to={`/razgovori/${home.last_conversation}`}>Poslednji razgovor</Link>}
           </p>
+
+          {(home.next_lesson || home.next_story) && (
+            <ul className="spisak">
+              {home.next_lesson && (
+                <li>
+                  <Link to={`/lekcije/${home.next_lesson.id}`}>
+                    <span>Sledeća lekcija</span>
+                    <span className="sporedno">{home.next_lesson.title}</span>
+                  </Link>
+                </li>
+              )}
+              {home.next_story && (
+                <li>
+                  <Link to={`/price/${home.next_story.id}`}>
+                    <span>Priča za čitanje</span>
+                    <span className="sporedno">
+                      <Ruski text={home.next_story.title} />
+                    </span>
+                  </Link>
+                </li>
+              )}
+            </ul>
+          )}
 
           <section className="uloge">
             <h2>Odigraj situaciju</h2>

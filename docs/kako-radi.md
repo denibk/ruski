@@ -57,7 +57,13 @@ Telefon se povezuje pravo na Gemini:
 1. Klikneš "Počni razgovor". Aplikacija sastavi uputstvo za tutora i ključem od Gemini servisa traži token koji važi za jednu sesiju.
 2. Tim tokenom otvara WebSocket vezu. Adresa veze ume da ostane u zapisima, pa u njoj sme da bude samo token, a ne ključ.
 3. `frontend/public/mikrofon.js` spušta zvuk na 16 kHz i šalje komade od 100 ms.
-4. Odgovor stiže kao zvuk od 24 kHz i komadi se nižu jedan za drugim. Kad upadneš u reč, Gemini javi `interrupted` i sve što čeka se baca.
+4. Odgovor stiže kao zvuk od 24 kHz i komadi se nižu jedan za drugim. Kad Gemini javi `interrupted`, sve što čeka se baca.
+
+### Zašto tutora prekidaš dugmetom
+
+Telefon čuje tutora iz svog zvučnika. Gemini bi to shvatio kao tvoj govor, prekinuo sam sebe i ispisao reči koje nisi rekao. Zato dok tutor govori, i još trećinu sekunde posle, mikrofon šalje tišinu. Šalje je, umesto da stane, jer Gemini bez zvuka ne ume da odredi kraj replike.
+
+Dugme "Prekini tutora" gasi zvuk, preskače ostatak tog odgovora i otvara mikrofon. Kad odgovor stigne do pola pa mreža stane, mikrofon se otvara posle četiri sekunde. Osetljivost na početak govora je smanjena (`token.ts`), da šum u sobi ne postane replika.
 
 ### Ko šta zna
 
@@ -84,3 +90,13 @@ Pri svakoj replici model ponovo čita ceo razgovor koji pamti, i to se naplaćuj
 Token zato zaključava model i podešavanja, ali ne i uputstvo. Google bi inače prekinuo vezu kad stigne zapisnik.
 
 Trošak se računa iz tokena koje Gemini prijavi, puta cene iz `src/model.json`. Kurs evra je u istom fajlu i upisan je ručno.
+
+## Lekcije i priče
+
+Sadržaj je u `frontend/src/domain/lekcije.json` i `price.json`. Lekcija ima isti `id` kao situacija koju priprema, pa posle nje tutor igra baš tu ulogu i dobija reči iz lekcije. Prvi odgovor u zadatku je tačan, a ekran ih meša.
+
+Priča ide tutoru cela, kao tekst u uputstvu, kad klikneš "Pričaj o priči sa tutorom".
+
+Test poredi svaku rusku reč sa izvorom akcenata. Reč koje nema u izvoru mora ručno da se pregleda i upiše u spisak `REVIEWED` u `domain.test.ts`. Pogrešni odgovori u zadacima se ne proveravaju, jer su namerno pogrešni.
+
+Šta je završeno čuva `napredak.ts`, a ulazi i u rezervnu kopiju.

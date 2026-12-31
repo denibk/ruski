@@ -36,6 +36,7 @@ export interface AudioIO {
   open(onChunk: (pcm: ArrayBuffer) => void): Promise<void>;
   play(pcm: Int16Array<ArrayBuffer>): void;
   flush(): void;
+  /** Tačno i dok zvuk još odjekuje, jer bi ga mikrofon uhvatio. */
   isPlaying(): boolean;
   setMuted(muted: boolean): void;
   close(): void;

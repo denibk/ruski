@@ -3,9 +3,11 @@
 import { type Baza, PhoneBaza } from "../podaci/baza.ts";
 import { fromNetwork, Izvor } from "../podaci/izvor.ts";
 import { makeBackup, restoreBackup } from "../podaci/kopija.ts";
+import { markDone, readProgress } from "../podaci/napredak.ts";
 import { Razgovori } from "../podaci/razgovori.ts";
 import { Recnik } from "../podaci/recnik.ts";
 import { connectionFor } from "../voice/token.ts";
+import type { Progress } from "../domain/gradivo.ts";
 import type { Lesson } from "./types.ts";
 
 export { ApiError } from "./error.ts";
@@ -36,6 +38,8 @@ export function createApi(baza: Baza, izvor: Izvor, connect = connectionFor) {
     settings: razgovori.settings.bind(razgovori),
     saveSettings: razgovori.saveSettings.bind(razgovori),
     saveKey: razgovori.saveKey.bind(razgovori),
+    progress: () => readProgress(baza),
+    markDone: (kind: keyof Progress, id: string) => markDone(baza, kind, id),
     backup: () => makeBackup(baza),
     restore: (text: string) => restoreBackup(baza, text),
   };

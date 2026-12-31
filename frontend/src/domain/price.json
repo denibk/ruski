@@ -1,0 +1,287 @@
+[
+ {
+  "id": "kot",
+  "title": "Гол*о*дный кот",
+  "title_sr": "Gladan mačak",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "Сейч*а*с семь час*о*в утр*а*. *А*нна ещ*ё* спит.",
+    "Sada je sedam ujutru. Ana još spava."
+   ],
+   [
+    "Е*ё* кот уж*е* не спит. Он х*о*чет есть.",
+    "Njen mačak više ne spava. Hoće da jede."
+   ],
+   [
+    "Он сид*и*т на окн*е* и см*о*трит на *у*лицу. На *у*лице снег.",
+    "Sedi na prozoru i gleda na ulicu. Napolju je sneg."
+   ],
+   [
+    "Пот*о*м он ид*ё*т к *А*нне и гр*о*мко говор*и*т: «М*я*у!»",
+    "Zatim ide do Ane i glasno kaže: „Mjau!“"
+   ],
+   [
+    "*А*нна открыв*а*ет глаз*а* и отвеч*а*ет: «Д*о*брое *у*тро, Б*а*рсик. Сейч*а*с я дам теб*е* молок*о*».",
+    "Ana otvara oči i odgovara: „Dobro jutro, Barsik. Sad ću ti dati mleko.“"
+   ],
+   [
+    "Кот пьёт молок*о*. Теп*е*рь он х*о*чет спать. А *А*нна ид*ё*т на раб*о*ту.",
+    "Mačak pije mleko. Sada hoće da spava. A Ana ide na posao."
+   ]
+  ]
+ },
+ {
+  "id": "kesa",
+  "title": "Пак*е*т",
+  "title_sr": "Kesa",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "М*а*рко п*е*рвый раз в р*у*сском магаз*и*не. Он покуп*а*ет хлеб, сыр и *я*блоки.",
+    "Marko je prvi put u ruskoj prodavnici. Kupuje hleb, sir i jabuke."
+   ],
+   [
+    "Ж*е*нщина на к*а*ссе б*ы*стро спр*а*шивает: «Пак*е*т н*у*жен?»",
+    "Žena na kasi brzo pita: „Treba li kesa?“"
+   ],
+   [
+    "М*а*рко зн*а*ет *э*то сл*о*во. По-с*е*рбски пак*е*т прин*о*сит почталь*о*н.",
+    "Marko zna tu reč. Na srpskom paket donosi poštar."
+   ],
+   [
+    "Он в*е*жливо отвеч*а*ет: «Нет, спас*и*бо. Сег*о*дня не мой день рожд*е*ния».",
+    "Učtivo odgovara: „Ne, hvala. Danas mi nije rođendan.“"
+   ],
+   [
+    "Ж*е*нщина сме*ё*тся и пок*а*зывает пак*е*т: «Вот пак*е*т. Для хл*е*ба».",
+    "Žena se smeje i pokazuje kesu: „Evo kese. Za hleb.“"
+   ],
+   [
+    "Теп*е*рь М*а*рко т*о*же сме*ё*тся: «Да, н*у*жен. И ещ*ё* мне н*у*жен слов*а*рь!»",
+    "Sada se i Marko smeje: „Da, treba. A treba mi i rečnik!“"
+   ]
+  ]
+ },
+ {
+  "id": "telefon",
+  "title": "Где телеф*о*н?",
+  "title_sr": "Gde je telefon?",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "Л*е*на *и*щет телеф*о*н. Ег*о* нет на стол*е* и нет в с*у*мке.",
+    "Lena traži telefon. Nema ga na stolu i nema ga u torbi."
+   ],
+   [
+    "Он*а* говор*и*т с подр*у*гой и гр*у*стно спр*а*шивает: «Где мой телеф*о*н?»",
+    "Razgovara sa drugaricom i tužno pita: „Gde je moj telefon?“"
+   ],
+   [
+    "Подр*у*га молч*и*т. Пот*о*м он*а* спр*а*шивает: «Л*е*на, а как ты сейч*а*с со мной говор*и*шь?»",
+    "Drugarica ćuti. Onda pita: „Lena, a kako sada razgovaraš sa mnom?“"
+   ],
+   [
+    "Л*е*на см*о*трит на сво*ю* р*у*ку. В рук*е* телеф*о*н.",
+    "Lena gleda u svoju ruku. U ruci je telefon."
+   ],
+   [
+    "Он*а* р*а*достно говор*и*т: «Спас*и*бо! Ты л*у*чшая подр*у*га!»",
+    "Radosno kaže: „Hvala! Ti si najbolja drugarica!“"
+   ]
+  ]
+ },
+ {
+  "id": "sneg",
+  "title": "П*е*рвый снег",
+  "title_sr": "Prvi sneg",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "Н*о*чью был снег. *У*тром весь г*о*род б*е*лый.",
+    "Noću je padao sneg. Ujutru je ceo grad beo."
+   ],
+   [
+    "Д*е*ти бег*у*т на *у*лицу. Он*и* не хот*я*т есть, он*и* хот*я*т игр*а*ть.",
+    "Deca trče napolje. Neće da jedu, hoće da se igraju."
+   ],
+   [
+    "М*а*ленькая М*а*ша д*е*лает снеговик*а*. У нег*о* больш*а*я голов*а* и дл*и*нный нос.",
+    "Mala Maša pravi Sneška. On ima veliku glavu i dugačak nos."
+   ],
+   [
+    "В*е*чером п*а*па ид*ё*т дом*о*й. У дв*е*ри сто*и*т снегов*и*к.",
+    "Uveče tata ide kući. Kod vrata stoji Sneško."
+   ],
+   [
+    "П*а*па серь*ё*зно говор*и*т: «Здр*а*вствуйте. Вы к нам?»",
+    "Tata ozbiljno kaže: „Dobar dan. Jeste li došli kod nas?“"
+   ],
+   [
+    "М*а*ша сме*ё*тся: «П*а*па, он не говор*и*т! Он т*о*лько сл*у*шает».",
+    "Maša se smeje: „Tata, on ne govori! On samo sluša.“"
+   ]
+  ]
+ },
+ {
+  "id": "stolica",
+  "title": "Стол и стул",
+  "title_sr": "Sto i stolica",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "М*а*рко жив*ё*т у б*а*бушки В*е*ры. В*е*чером он*и* вм*е*сте пьют чай.",
+    "Marko stanuje kod bake Vere. Uveče zajedno piju čaj."
+   ],
+   [
+    "Б*а*бушка говор*и*т: «Возьм*и* стул и сад*и*сь».",
+    "Baka kaže: „Uzmi stolicu i sedi.“"
+   ],
+   [
+    "М*а*рко бер*ё*т стол. Стол больш*о*й и *о*чень тяж*ё*лый.",
+    "Marko uzima sto. Sto je velik i veoma težak."
+   ],
+   [
+    "Б*а*бушка удивл*ё*нно спр*а*шивает: «Зач*е*м теб*е* стол?»",
+    "Baka začuđeno pita: „Šta će ti sto?“"
+   ],
+   [
+    "Пот*о*м он*а* всё поним*а*ет и объясн*я*ет: «На ст*у*ле сид*я*т, а за стол*о*м ед*я*т».",
+    "Onda sve shvata i objašnjava: „Na stolici se sedi, a za stolom se jede.“"
+   ],
+   [
+    "М*а*рко ст*а*вит стол на м*е*сто, бер*ё*т стул и д*у*мает: «Р*у*сский яз*ы*к *о*чень тяж*ё*лый. Как *э*тот стол».",
+    "Marko vraća sto na mesto, uzima stolicu i misli: „Ruski jezik je veoma težak. Kao ovaj sto.“"
+   ]
+  ]
+ },
+ {
+  "id": "stanica",
+  "title": "Посл*е*дняя ст*а*нция",
+  "title_sr": "Poslednja stanica",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "Ив*а*н *е*дет на метр*о* дом*о*й и чит*а*ет интер*е*сную кн*и*гу.",
+    "Ivan se metroom vozi kući i čita zanimljivu knjigu."
+   ],
+   [
+    "Он не см*о*трит в окн*о* и не сл*у*шает, как*а*я сейч*а*с ст*а*нция.",
+    "Ne gleda kroz prozor i ne sluša koja je sada stanica."
+   ],
+   [
+    "Когд*а* он закрыв*а*ет кн*и*гу, в ваг*о*не уж*е* ник*о*го нет.",
+    "Kad zatvori knjigu, u vagonu više nema nikoga."
+   ],
+   [
+    "Ж*е*нщина в ф*о*рме говор*и*т: «Молод*о*й челов*е*к, *э*то посл*е*дняя ст*а*нция».",
+    "Žena u uniformi kaže: „Mladiću, ovo je poslednja stanica.“"
+   ],
+   [
+    "Ив*а*н вых*о*дит на *у*лицу. Р*я*дом лес. Здесь т*и*хо и *о*чень крас*и*во.",
+    "Ivan izlazi napolje. Blizu je šuma. Ovde je tiho i veoma lepo."
+   ],
+   [
+    "Он сад*и*тся под д*е*ревом и сн*о*ва открыв*а*ет кн*и*гу. Сег*о*дня он не спеш*и*т.",
+    "Seda ispod drveta i ponovo otvara knjigu. Danas se ne žuri."
+   ]
+  ]
+ },
+ {
+  "id": "supa",
+  "title": "Б*а*бушкин суп",
+  "title_sr": "Bakina supa",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "Б*а*бушка гот*о*вит суп. Внук С*а*ша сид*и*т р*я*дом и см*о*трит.",
+    "Baka kuva supu. Unuk Saša sedi pored i gleda."
+   ],
+   [
+    "Он спр*а*шивает: «Б*а*бушка, что в с*у*пе?»",
+    "Pita: „Bako, šta je u supi?“"
+   ],
+   [
+    "Он*а* отвеч*а*ет: «Вод*а*, карт*о*шка, морк*о*вь и соль».",
+    "Ona odgovara: „Voda, krompir, šargarepa i so.“"
+   ],
+   [
+    "С*а*ша пр*о*бует суп и говор*и*т: «М*а*ма гот*о*вит так же, но твой суп вкусн*е*е. Почем*у*?»",
+    "Saša proba supu i kaže: „Mama kuva isto tako, ali tvoja supa je ukusnija. Zašto?“"
+   ],
+   [
+    "Б*а*бушка улыб*а*ется: «М*а*ма всегд*а* спеш*и*т. А я гот*о*влю м*е*дленно и д*у*маю о теб*е*».",
+    "Baka se smeši: „Mama uvek žuri. A ja kuvam polako i mislim na tebe.“"
+   ],
+   [
+    "В*е*чером С*а*ша говор*и*т м*а*ме: «Сег*о*дня мы гот*о*вим вм*е*сте. И не спеш*и*м».",
+    "Uveče Saša kaže mami: „Danas kuvamo zajedno. I ne žurimo.“"
+   ]
+  ]
+ },
+ {
+  "id": "more",
+  "title": "Чай у мон*а*ха",
+  "title_sr": "Čaj kod monaha",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "Р*а*ннее *у*тро. В монастыр*е* т*и*хо. Пал*о*мник М*а*рко сто*и*т у хр*а*ма.",
+    "Rano je jutro. U manastiru je tiho. Hodočasnik Marko stoji kod hrama."
+   ],
+   [
+    "Ст*а*рый мон*а*х спр*а*шивает: «Отк*у*да ты?» М*а*рко отвеч*а*ет: «Из С*е*рбии, *о*тче».",
+    "Stari monah pita: „Odakle si?“ Marko odgovara: „Iz Srbije, oče.“"
+   ],
+   [
+    "Мон*а*х говор*и*т: «Далек*о*. Ты уст*а*л. Ид*ё*м пить чай».",
+    "Monah kaže: „Daleko je. Umoran si. Hajdemo da pijemo čaj.“"
+   ],
+   [
+    "На стол*е* чай, хлеб и мёд. Мон*а*х молч*и*т. М*а*рко т*о*же молч*и*т.",
+    "Na stolu su čaj, hleb i med. Monah ćuti. I Marko ćuti."
+   ],
+   [
+    "Пот*о*м М*а*рко спр*а*шивает: «*О*тче, почем*у* вы молч*и*те?»",
+    "Onda Marko pita: „Oče, zašto ćutite?“"
+   ],
+   [
+    "Мон*а*х улыб*а*ется: «Я сл*у*шаю м*о*ре. Посл*у*шай и ты».",
+    "Monah se smeši: „Slušam more. Poslušaj i ti.“"
+   ],
+   [
+    "Он*и* сид*я*т и сл*у*шают м*о*ре. Чай уж*е* хол*о*дный, но на душ*е* тепл*о*.",
+    "Sede i slušaju more. Čaj je već hladan, ali na duši je toplo."
+   ]
+  ]
+ },
+ {
+  "id": "jabuke",
+  "title": "Стар*и*к и *я*блони",
+  "title_sr": "Starac i jabuke",
+  "level": "Malo teže",
+  "author": "Lav Tolstoj",
+  "text": [
+   [
+    "Стар*и*к саж*а*л *я*блони.",
+    "Starac je sadio jabuke."
+   ],
+   [
+    "Ем*у* сказ*а*ли: «Зач*е*м теб*е* *э*ти *я*блони? Д*о*лго ждать с *э*тих *я*блонь плод*а*, и ты не съешь с них *я*блочка».",
+    "Rekli su mu: „Šta će ti te jabuke? Dugo se čeka plod sa njih, i ti nećeš pojesti nijednu jabučicu.“"
+   ],
+   [
+    "Стар*и*к сказ*а*л: «Я не съем, друг*и*е съед*я*т, мне спас*и*бо ск*а*жут».",
+    "Starac je rekao: „Neću ja, poješće drugi, i meni će reći hvala.“"
+   ]
+  ]
+ }
+]

@@ -41,6 +41,7 @@ const SILENCE_SECONDS = 120;
 export const WARNING_SECONDS = 300;
 const RETRY_DELAYS = [500, 2000, 5000];
 const SAVE_EVERY = 15;
+const STALL_SECONDS = 4;
 const REMEMBER_EVERY = 6; // replika
 
 /** Greške koje ponovno povezivanje ne može da popravi. */
@@ -80,6 +81,13 @@ export class Conversation {
   private attempt = 0;
   private remembered = 0;
   private quiet = 0;
+  /** Tutorov odgovor još stiže. Pauza u mreži nije kraj rečenice. */
+  private generating = false;
+  private turnOpen = false;
+  /** Posle dugmeta za prekid: ostatak ovog odgovora se ne pušta. */
+  private skipping = false;
+  /** Sekunde bez zvuka usred odgovora. */
+  private stalled = 0;
   private saved = new Map<number, string>();
   private usage: { seq: number; raw: Record<string, unknown> }[] = [];
   private usageSeq = 0;
@@ -121,12 +129,18 @@ export class Conversation {
     this.saved.clear();
     this.set({ ...INITIAL, phase: "povezivanje" });
     try {
-      await this.audio.open((pcm) => !this.state.muted && this.client?.sendAudio(pcm));
+      await this.audio.open((pcm) => {
+        this.settle();
+        // Telefon čuje tutora iz svog zvučnika, a Gemini bi pomislio da ja pričam.
+        // Zato dok tutor govori ide tišina. Upada se dugmetom, a ne glasom.
+        const closed = this.state.phase === "govorim" || this.audio.isPlaying();
+        if (!this.state.muted) this.client?.sendAudio(closed ? new ArrayBuffer(pcm.byteLength) : pcm);
+      });
       const started = await this.backend.start(request);
       if (run !== this.run) return null;
       this.set({
         id: started.id,
-        title: started.situation?.title ?? "Slobodan razgovor",
+        title: started.title,
         reason: started.reason,
         remaining: started.remaining_seconds,
         paid: started.paid,
@@ -144,6 +158,7 @@ export class Conversation {
 
   private open(connection: Connection, greeting: string | null) {
     const run = this.run;
+    this.answerEnded();
     const guard =
       <A extends unknown[]>(handler: (...args: A) => void) =>
       (...args: A) => {
@@ -157,6 +172,9 @@ export class Conversation {
       }),
       onAudio: guard((pcm) => {
         this.attempt = 0;
+        this.turnOpen = true;
+        if (this.skipping) return;
+        this.generating = true;
         this.audio.play(pcm);
         if (this.state.phase !== "govorim") this.set({ phase: "govorim" });
       }),
@@ -165,14 +183,19 @@ export class Conversation {
         this.set({ turns: addText(this.state.turns, role, text) });
       }),
       onInterrupted: guard(() => {
+        this.answerEnded();
         this.audio.flush();
         this.finishTurns();
         this.set({ phase: "slušam" });
       }),
       onGenerated: guard(() => {
+        this.generating = false;
         for (const turn of this.state.turns) if (!turn.done) void this.addAccents(turn);
       }),
-      onTurnComplete: guard(() => this.finishTurns()),
+      onTurnComplete: guard(() => {
+        this.answerEnded();
+        this.finishTurns();
+      }),
       onUsage: guard((raw) => this.usage.push({ seq: this.usageSeq++, raw })),
       onHandle: guard((handle) => {
         this.handle = handle;
@@ -180,6 +203,27 @@ export class Conversation {
       onLost: guard((reason) => void this.reconnect(reason)),
     };
     this.client = this.connect(connection, events);
+  }
+
+  private answerEnded() {
+    this.generating = false;
+    this.turnOpen = false;
+    this.skipping = false;
+  }
+
+  /** Tutor je završio tek kad je ceo odgovor stigao i odsviran. */
+  private settle() {
+    if (this.state.phase === "govorim" && !this.generating && !this.audio.isPlaying()) this.set({ phase: "slušam" });
+  }
+
+  /** Dugme za prekid: tutor odmah ućuti, a mikrofon se otvara. */
+  interrupt() {
+    if (this.state.phase !== "govorim") return;
+    this.skipping = this.turnOpen;
+    this.generating = false;
+    this.quiet = 0;
+    this.audio.flush();
+    this.set({ phase: "slušam" });
   }
 
   private finishTurns() {
@@ -238,8 +282,11 @@ export class Conversation {
   }
 
   private tick() {
+    // Ako kraj odgovora nikad ne stigne, mikrofon ne sme da ostane zatvoren.
+    this.stalled = this.state.phase === "govorim" && !this.audio.isPlaying() ? this.stalled + 1 : 0;
+    if (this.stalled >= STALL_SECONDS) this.generating = false;
+    this.settle();
     const { phase, seconds, remaining } = this.state;
-    if (phase === "govorim" && !this.audio.isPlaying()) this.set({ phase: "slušam" });
     if (phase !== "slušam" && phase !== "govorim") return;
     this.quiet = phase === "govorim" ? 0 : this.quiet + 1;
     this.set({ seconds: seconds + 1, remaining: remaining - 1 });

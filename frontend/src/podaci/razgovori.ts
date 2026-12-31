@@ -2,12 +2,15 @@
 
 import { ApiError } from "../api/error.ts";
 import type { Home, Lesson, Progress, SavedConversation, Settings, StartRequest, Started } from "../api/types.ts";
-import { instruction, type KnownWord, makePlan, SITUATIONS } from "../domain/plan.ts";
+import { LESSONS, next, STORIES } from "../domain/gradivo.ts";
+import { instruction, type KnownWord, makePlan } from "../domain/plan.ts";
+import { SITUATIONS } from "../domain/situacije.ts";
 import { cost, parseGemini, type Tokens } from "../domain/trosak.ts";
 import config from "../model.json";
 import type { connectionFor } from "../voice/token.ts";
 import type { Connection } from "../voice/types.ts";
 import type { Baza } from "./baza.ts";
+import { readProgress } from "./napredak.ts";
 import type { Recnik } from "./recnik.ts";
 
 export interface ConversationRow {
@@ -17,6 +20,8 @@ export interface ConversationRow {
   seconds: number;
   mode: StartRequest["mode"];
   situation: string | null;
+  /** Stariji razgovori nemaju sačuvan naslov. */
+  title?: string;
   reason: string;
   model: string;
   instruction: string;
@@ -32,7 +37,7 @@ interface State extends Omit<Settings, "has_key"> {
 const DEFAULT: State = { id: 1, daily_minutes: 30, monthly_eur: 4, paid: true, last_backup: null, key: "" };
 const PRACTISED_AFTER = 180; // kraći razgovor ne računamo kao vežbanje situacije
 const RECAP_TURNS = 12;
-const TITLES = { vodi: "Vođeni čas", slobodno: "Slobodan razgovor", uloga: "Uloga" };
+const TITLES = { vodi: "Vođeni čas", slobodno: "Slobodan razgovor", uloga: "Uloga", prica: "Priča" };
 
 export class Razgovori {
   private queue: Promise<unknown> = Promise.resolve();
@@ -79,7 +84,7 @@ export class Razgovori {
     const practised = new Map<string, number>();
     for (const { situation, seconds } of await this.rows())
       if (situation && seconds >= PRACTISED_AFTER) practised.set(situation, (practised.get(situation) ?? 0) + 1);
-    return { ...makePlan(request, known, practised), wordCount: known.length };
+    return { ...makePlan(request, known, practised, await readProgress(this.baza)), wordCount: known.length };
   }
 
   private async spent() {
@@ -94,10 +99,11 @@ export class Razgovori {
   }
 
   async home(): Promise<Home> {
-    const [{ today, month, last }, plan, settings] = await Promise.all([
+    const [{ today, month, last }, plan, settings, done] = await Promise.all([
       this.spent(),
       this.plan({ mode: "vodi" }),
       this.settings(),
+      readProgress(this.baza),
     ]);
     return {
       reason: plan.reason,
@@ -109,6 +115,8 @@ export class Razgovori {
       paid: settings.paid,
       has_key: settings.has_key,
       last_conversation: last,
+      next_lesson: next(LESSONS, done.lessons),
+      next_story: next(STORIES, done.stories),
     };
   }
 
@@ -132,6 +140,7 @@ export class Razgovori {
       seconds: 0,
       mode: request.mode,
       situation: plan.situation?.id ?? null,
+      title: plan.title,
       reason: plan.reason,
       model: config.model,
       instruction: text,
@@ -141,7 +150,7 @@ export class Razgovori {
     return {
       id,
       reason: plan.reason,
-      situation: plan.situation,
+      title: plan.title,
       connection,
       remaining_seconds: today < limit ? limit - today : limit,
       paid: state.paid,
@@ -189,7 +198,7 @@ export class Razgovori {
       id,
       started_at: row.started_at,
       seconds: row.seconds,
-      title: SITUATIONS.find((situation) => situation.id === row.situation)?.title ?? TITLES[row.mode],
+      title: row.title ?? SITUATIONS.find((situation) => situation.id === row.situation)?.title ?? TITLES[row.mode],
       reason: row.reason,
       turns: row.turns,
       paid: (await this.state()).paid,

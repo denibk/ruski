@@ -215,7 +215,7 @@ describe("razgovor", () => {
     await api.save({ accented: "к*е*лья", pos: "izraz", translations: ["kelija"] });
     await api.save({ accented: "ещ*ё*", pos: "prilog", translations: ["još"], status: "predlog" });
     const started = await api.startConversation({ mode: "uloga", situation: "manastir-dolazak" });
-    expect(started.situation?.title).toBe("Dolazak u manastir");
+    expect(started.title).toBe("Dolazak u manastir");
     expect(last().instruction).toContain("монах");
     expect(last().instruction).toContain("келья (kelija)");
     expect(last().instruction).not.toContain("još");
@@ -283,12 +283,22 @@ describe("rezervna kopija", () => {
     await old.api.addLesson({ title: "Čas 1", held_on: null });
     await old.api.save(await old.fromSource("читать", { lesson_id: 1 }));
     const { id } = await old.api.startConversation({ mode: "vodi" });
+    await old.api.markDone("lessons", "upoznavanje");
+    await old.api.markDone("lessons", "upoznavanje");
     const file = await old.api.backup();
     expect(file).not.toContain(KEY);
     expect(await fresh.api.restore(file)).toEqual({ words: 1 });
     expect((await fresh.api.word(1)).lesson?.title).toBe("Čas 1");
     expect((await fresh.api.conversation(id)).title).toBe("Upoznavanje");
     expect((await fresh.api.settings()).has_key).toBe(true);
+    expect(await fresh.api.progress()).toEqual({ lessons: ["upoznavanje"], stories: [] });
+    expect((await fresh.api.home()).next_lesson?.id).toBe("nerazumevanje");
+  });
+
+  it("prihvata kopiju iz prve verzije, bez napretka", async () => {
+    const { api } = await setup();
+    await api.restore('{"aplikacija":"ruski","verzija":1,"reci":[],"lekcije":[],"razgovori":[]}');
+    expect(await api.progress()).toEqual({ lessons: [], stories: [] });
   });
 
   it.each(["nije json", "null", "{}", '{"aplikacija":"ruski","verzija":1,"reci":[{}],"lekcije":[],"razgovori":[]}'])(

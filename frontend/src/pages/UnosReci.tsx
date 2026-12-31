@@ -386,6 +386,8 @@ function Forma({ id, initial }: { id?: string; initial: WordForm }) {
           <select id="source" value={form.source} onChange={(e) => set({ source: e.target.value as WordForm["source"] })}>
             <option>ručno</option>
             <option>škola</option>
+            <option>lekcija</option>
+            <option>priča</option>
             <option>razgovor</option>
           </select>
         </Polje>

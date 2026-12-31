@@ -1,6 +1,8 @@
 import type { AudioIO } from "./types.ts";
 
 const OUTPUT_RATE = 24000;
+/** Koliko sekundi posle poslednjeg zvuka zvučnik i soba još odjekuju. */
+const ECHO = 0.3;
 
 export class MicrophoneError extends Error {}
 
@@ -17,7 +19,7 @@ export class BrowserAudio implements AudioIO {
   private context: AudioContext | null = null;
   private stream: MediaStream | null = null;
   private sources = new Set<AudioBufferSourceNode>();
-  private playUntil = 0;
+  private playUntil = -Infinity;
 
   async open(onChunk: (pcm: ArrayBuffer) => void): Promise<void> {
     if (!navigator.mediaDevices?.getUserMedia)
@@ -68,11 +70,12 @@ export class BrowserAudio implements AudioIO {
   flush(): void {
     for (const source of this.sources) source.stop();
     this.sources.clear();
-    this.playUntil = 0;
+    this.playUntil = Math.min(this.playUntil, this.context?.currentTime ?? 0);
   }
 
   isPlaying(): boolean {
-    return this.context !== null && this.playUntil > this.context.currentTime;
+    const { context } = this;
+    return context !== null && this.playUntil + ECHO + (context.outputLatency || 0) > context.currentTime;
   }
 
   setMuted(muted: boolean): void {
@@ -87,5 +90,6 @@ export class BrowserAudio implements AudioIO {
     void this.context?.close();
     this.stream = null;
     this.context = null;
+    this.playUntil = -Infinity;
   }
 }
