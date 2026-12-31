@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api/client.ts";
+import { Zaglavlje } from "../components/Zaglavlje.tsx";
+import { Dodato } from "../components/Dodato.tsx";
 import { Replike } from "../components/Replike.tsx";
 import { useLoad } from "../lib/useLoad.ts";
 import { euros, minutes } from "../lib/words.ts";
@@ -28,29 +30,39 @@ export function PosleRazgovora() {
     };
   }, [data]);
 
-  if (error) return <p className="greska" role="alert">{error}</p>;
+  if (error)
+    return (
+      <p className="greska" role="alert">
+        {error}
+      </p>
+    );
   if (!data) return null;
 
   return (
     <>
-      <header>
+      <Zaglavlje nazad="/">
         <h1>{data.title}</h1>
-        {data.seconds > 0 && <p className="sporedno">
-          Razgovor od {minutes(data.seconds)} min.
-          {data.cost_eur !== null &&
-            ` ${data.paid ? "Koštao je" : "Na plaćenom nivou bi koštao"} oko ${euros(data.cost_eur)}.`}
-        </p>}
-      </header>
-      {message && <p className="upozorenje">{message}</p>}
-      {data.turns.length > 0 ? (
-        <Replike turns={data.turns.map((turn) => ({ ...turn, accented: accents[turn.seq] }))} />
-      ) : (
-        <p className="prazno">U ovom razgovoru ništa nije rečeno.</p>
-      )}
-      <div className="radnje">
-        <Link to="/" className="dugme">
-          Nazad na početnu
-        </Link>
+        {data.seconds > 0 && (
+          <p>
+            Razgovor od {minutes(data.seconds)} min.
+            {data.cost_eur !== null &&
+              ` ${data.paid ? "Koštao je" : "Na plaćenom nivou bi koštao"} oko ${euros(data.cost_eur)}.`}
+          </p>
+        )}
+      </Zaglavlje>
+      <div className="strana">
+        {message && <p className="upozorenje">{message}</p>}
+        <Dodato poreklo={`razgovor:${data.id}`} />
+        {data.turns.length > 0 ? (
+          <Replike turns={data.turns.map((turn) => ({ ...turn, accented: accents[turn.seq] }))} />
+        ) : (
+          <p className="prazno">U ovom razgovoru ništa nije rečeno.</p>
+        )}
+        <div className="radnje">
+          <Link to="/" className="dugme">
+            Nazad na početnu
+          </Link>
+        </div>
       </div>
     </>
   );

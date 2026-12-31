@@ -75,7 +75,8 @@ export class Razgovori {
     const lessons = new Map((await this.baza.all<Lesson>("lekcije")).map((lesson) => [lesson.id, lesson]));
     const known: KnownWord[] = (await this.recnik.rows())
       .filter((word) => word.status === "potvrđeno")
-      .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id)
+      // Reči koje sam sam upisao idu ispred onih koje su same ušle.
+      .sort((a, b) => Number(!!a.poreklo) - Number(!!b.poreklo) || b.created_at.localeCompare(a.created_at) || b.id - a.id)
       .map((word) => ({
         accented: word.accented,
         translation: word.translations[0]!,
@@ -107,6 +108,7 @@ export class Razgovori {
     ]);
     return {
       reason: plan.reason,
+      situation: plan.situation!.id,
       situations: SITUATIONS,
       word_count: plan.wordCount,
       today_seconds: today,
@@ -190,6 +192,13 @@ export class Razgovori {
     });
     this.queue = next.catch(() => {});
     return next;
+  }
+
+  /** Replike za rečnik, ili null dok razgovor još traje. */
+  async replike(id: number, pokretanje: boolean): Promise<string[] | null> {
+    await this.queue; // poslednje čuvanje možda još nije gotovo
+    const row = await this.baza.get<ConversationRow>("razgovori", id);
+    return row && !row.ended_at && !pokretanje ? null : (row?.turns ?? []).map((turn) => turn.text);
   }
 
   async conversation(id: number): Promise<SavedConversation> {

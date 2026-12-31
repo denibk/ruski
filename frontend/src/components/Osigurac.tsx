@@ -16,7 +16,7 @@ export class Osigurac extends Component<{ children: ReactNode }, { failed: boole
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <main>
+      <main className="strana">
         <p className="greska" role="alert">
           Ova stranica je pukla. Ako je razgovor trajao, završen je i sačuvan.
         </p>

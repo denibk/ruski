@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createApi } from "../api/client.ts";
 import type { WordInput } from "../api/types.ts";
 import type { connectionFor } from "../voice/token.ts";
+import { pomenute } from "../domain/pominjanje.ts";
 import { MemoryBaza } from "./baza.ts";
 import { Izvor } from "./izvor.ts";
 
@@ -165,7 +166,8 @@ describe("rečnik", () => {
     const { api } = await setup();
     const [found] = await api.lookup("читаешь");
     expect(found).toMatchObject({ accented: "чит*а*ть", word_id: null, grammar: "glagol, I konjugacija" });
-    await api.save({ ...found!.suggestion, status: "predlog", source: "razgovor" });
+    await api.add({ ...found!.suggestion!, translation_en: found!.translation_en }, "razgovor");
+    expect(await api.word(1)).toMatchObject({ translations: ["read"], status: "potvrđeno", source: "razgovor" });
     expect((await api.lookup("читаешь"))[0]!.word_id).toBe(1);
     expect(await api.lookup("абракадабра")).toEqual([]);
   });
@@ -274,6 +276,74 @@ describe("razgovor", () => {
     google.error = new Error("nema kredita");
     await expect(api.startConversation({ mode: "vodi" })).rejects.toThrow("nema kredita");
     expect(await baza.all("razgovori")).toEqual([]);
+  });
+});
+
+describe("reči koje same ulaze u rečnik", () => {
+  const talk = async ({ api }: Awaited<ReturnType<typeof setup>>, texts: string[], ended = true) => {
+    const { id } = await api.startConversation({ mode: "slobodno" });
+    await api.saveProgress(id, { ...EMPTY, ended, turns: texts.map((text, seq) => ({ seq, role: seq % 2 ? "ja" : "tutor", text })) });
+    return `razgovor:${id}` as const;
+  };
+  const accents = (words: { accented: string }[]) => words.map((word) => word.accented).sort();
+
+  it("iz razgovora ulaze osnovne reči, a dvosmislene i sitne ne", async () => {
+    const app = await setup();
+    const id = await talk(app, ["Что ты читаешь дома?", "Я читаю. Замок! И осень."]);
+    const added = await app.api.collected(id);
+    expect(accents(added)).toEqual(["*о*сень", "д*о*ма", "чит*а*ть"]);
+    expect(added.find((word) => word.accented === "чит*а*ть")).toMatchObject({
+      translations: ["read"],
+      status: "potvrđeno",
+      source: "razgovor",
+      accent_status: "proveren",
+    });
+    expect(accents(await app.api.collected(id))).toEqual(accents(added)); // ponovno otvaranje ekrana
+    expect(await app.api.words(new URLSearchParams())).toHaveLength(3);
+  });
+
+  it("čeka kraj razgovora, a prekinut razgovor pokupi pri sledećem pokretanju", async () => {
+    const app = await setup();
+    const id = await talk(app, ["Осень"], false);
+    expect(await app.api.collected(id)).toEqual([]);
+    await app.api.collectPending();
+    expect(accents(await app.api.collected(id))).toEqual(["*о*сень"]);
+  });
+
+  it("moju reč ne dira, a obrisana se ne vraća ni posle vraćanja kopije", async () => {
+    const app = await setup();
+    await app.api.save(await app.fromSource("читать", { translations: ["čitati"] }));
+    await app.api.collected(await talk(app, ["Осень. Читаю"]));
+    expect((await app.api.word(1)).translations).toEqual(["čitati"]);
+    await app.api.remove(2);
+    expect(await app.api.collected(await talk(app, ["Осень"]))).toEqual([]);
+    const fresh = await setup();
+    await fresh.api.restore(await app.api.backup());
+    expect(await fresh.api.collected(await talk(fresh, ["Осень"]))).toEqual([]);
+  });
+
+  it("bez interneta čeka, i ne ulazi pola reči", async () => {
+    const app = await setup();
+    const id = await talk(app, ["Осень"]);
+    const offline = createApi(app.baza, new Izvor(() => Promise.reject(new Error("nema mreže"))));
+    await expect(offline.collected(id)).rejects.toThrow("nema mreže");
+    await expect(offline.collectPending()).resolves.toBeUndefined();
+    await app.api.collectPending();
+    expect(accents(await app.api.collected(id))).toEqual(["*о*сень"]);
+  });
+
+  it("lekcija donosi svoje srpske prevode, a tutor prvo dobija reči koje sam sâm upisao", async () => {
+    const app = await setup();
+    await app.api.save({ accented: "к*е*лья", pos: "izraz", translations: ["kelija"] });
+    await app.api.markDone("lessons", "o-meni");
+    const added = await app.api.collected("lessons:o-meni");
+    expect(added.find((word) => word.accented === "чит*а*ть")!.translations).toEqual(["čitati"]);
+    await app.api.startConversation({ mode: "slobodno" });
+    expect(app.last().instruction).toContain("используй их: келья (kelija), ");
+  });
+
+  it("ime usred rečenice nije reč", () => {
+    expect(pomenute("Меня зовут Лев. Лев читает.")).toEqual(["зовут", "читает"]);
   });
 });
 

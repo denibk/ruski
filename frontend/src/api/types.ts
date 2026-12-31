@@ -117,6 +117,8 @@ export interface AccentedText {
 export interface Situation {
   id: string;
   title: string;
+  /** Rusko ime stanice, sa akcentom. */
+  station: string;
   group: string;
   goal: string;
   phrases: string[];
@@ -147,6 +149,8 @@ export interface Progress {
 
 export interface Home {
   reason: string;
+  /** Situacija koju danas vodi tutor. */
+  situation: string;
   situations: Situation[];
   word_count: number;
   today_seconds: number;
@@ -186,5 +190,5 @@ export interface Lookup {
   translations: string[];
   translation_en: string | null;
   grammar: string;
-  suggestion: Partial<WordInput> | null;
+  suggestion: Omit<Suggestion, "conjugation_special" | "translation_en"> | null;
 }

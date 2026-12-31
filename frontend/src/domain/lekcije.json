@@ -356,6 +356,640 @@
   ]
  },
  {
+  "id": "moj-dan",
+  "topic": "Od jutra do večeri",
+  "text": [
+   "Povratni glagoli se menjaju kao i obični, samo na kraju dobiju -ся, a posle samoglasnika -сь: ты просып*а*ешься, я просып*а*юсь.",
+   "Za svaki obrok postoji poseban glagol: з*а*втракать je „doručkovati“, об*е*дать „ručati“, *у*жинать „večerati“.",
+   "Redosled prave dve reči: снач*а*ла „prvo“ i пот*о*м „posle“."
+  ],
+  "words": [
+   [
+    "просып*а*ться",
+    "buditi se"
+   ],
+   [
+    "встав*а*ть",
+    "ustajati"
+   ],
+   [
+    "з*а*втракать",
+    "doručkovati"
+   ],
+   [
+    "об*е*дать",
+    "ručati"
+   ],
+   [
+    "*у*жинать",
+    "večerati"
+   ],
+   [
+    "уч*и*ться",
+    "učiti, ići u školu"
+   ],
+   [
+    "отдых*а*ть",
+    "odmarati se"
+   ]
+  ],
+  "examples": [
+   [
+    "Я просып*а*юсь в семь час*о*в.",
+    "Budim se u sedam sati."
+   ],
+   [
+    "Снач*а*ла я умыв*а*юсь, пот*о*м з*а*втракаю.",
+    "Prvo se umivam, a posle doručkujem."
+   ],
+   [
+    "Днём я уч*у*сь, а в*е*чером отдых*а*ю.",
+    "Preko dana učim, a uveče se odmaram."
+   ],
+   [
+    "Когд*а* ты лож*и*шься спать?",
+    "Kada ideš na spavanje?"
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Я ... в семь час*о*в.",
+    "options": [
+     "просып*а*юсь",
+     "просып*а*юся",
+     "просып*а*ешься"
+    ]
+   },
+   {
+    "question": "Šta znači об*е*дать?",
+    "options": [
+     "ručati",
+     "obećati",
+     "večerati"
+    ]
+   },
+   {
+    "question": "Снач*а*ла я умыв*а*юсь, ... з*а*втракаю.",
+    "options": [
+     "пот*о*м",
+     "вчер*а*",
+     "никогд*а*"
+    ]
+   },
+   {
+    "question": "Ты ... в шк*о*ле?",
+    "options": [
+     "*у*чишься",
+     "уч*у*сь",
+     "*у*чится"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vreme",
+  "topic": "Hladno je, pada sneg",
+  "text": [
+   "Za vreme je dovoljna jedna reč, bez „je“: х*о*лодно „hladno je“, тепл*о* „toplo je“, ж*а*рко „vruće je“.",
+   "Kiša i sneg u ruskom „idu“: ид*ё*т дождь, ид*ё*т снег.",
+   "„Zimi“ i „leti“ su zaseban oblik: зим*а*, a зим*о*й; л*е*то, a л*е*том. Pazi: пог*о*да je vreme napolju, a вр*е*мя je vreme na satu."
+  ],
+  "words": [
+   [
+    "пог*о*да",
+    "vreme napolju"
+   ],
+   [
+    "дождь",
+    "kiša"
+   ],
+   [
+    "снег",
+    "sneg"
+   ],
+   [
+    "тепл*о*",
+    "toplo"
+   ],
+   [
+    "ж*а*рко",
+    "vruće"
+   ],
+   [
+    "зим*а*",
+    "zima"
+   ],
+   [
+    "л*е*то",
+    "leto"
+   ]
+  ],
+  "examples": [
+   [
+    "Как*а*я сег*о*дня пог*о*да?",
+    "Kakvo je danas vreme?"
+   ],
+   [
+    "Сег*о*дня х*о*лодно, ид*ё*т снег.",
+    "Danas je hladno, pada sneg."
+   ],
+   [
+    "Л*е*том здесь *о*чень ж*а*рко.",
+    "Leti je ovde veoma vruće."
+   ],
+   [
+    "Возьм*и* зонт, б*у*дет дождь.",
+    "Ponesi kišobran, biće kiše."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Kako kažeš „Pada kiša“?",
+    "options": [
+     "Ид*ё*т дождь",
+     "*Е*дет дождь",
+     "Сто*и*т дождь"
+    ]
+   },
+   {
+    "question": "Zimi je ovde hladno: ... здесь х*о*лодно.",
+    "options": [
+     "Зим*о*й",
+     "Зим*а*",
+     "З*и*му"
+    ]
+   },
+   {
+    "question": "Šta znači пог*о*да?",
+    "options": [
+     "vreme napolju",
+     "vreme na satu",
+     "pogodba"
+    ]
+   },
+   {
+    "question": "Kako kažeš „Vruće je“?",
+    "options": [
+     "Ж*а*рко",
+     "Я ж*а*ркий",
+     "Есть ж*а*рко"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stan",
+  "topic": "Šta imaš i čega nemaš",
+  "text": [
+   "Kad nečega nema, kažeš нет, a reč promeni oblik: есть стол, a нет стол*а*; есть л*а*мпа, a нет л*а*мпы.",
+   "Stvari u ruskom stoje ili leže: стол сто*и*т, а кн*и*га леж*и*т.",
+   "Akcenat menja značenje: д*о*ма je „kod kuće“, a дом*а* su „kuće“."
+  ],
+  "words": [
+   [
+    "кварт*и*ра",
+    "stan"
+   ],
+   [
+    "к*о*мната",
+    "soba"
+   ],
+   [
+    "к*у*хня",
+    "kuhinja"
+   ],
+   [
+    "кров*а*ть",
+    "krevet"
+   ],
+   [
+    "шкаф",
+    "ormar"
+   ],
+   [
+    "дверь",
+    "vrata"
+   ],
+   [
+    "д*о*ма",
+    "kod kuće"
+   ]
+  ],
+  "examples": [
+   [
+    "В кварт*и*ре две к*о*мнаты и к*у*хня.",
+    "U stanu su dve sobe i kuhinja."
+   ],
+   [
+    "Кн*и*га леж*и*т на стол*е*.",
+    "Knjiga je na stolu."
+   ],
+   [
+    "В мо*е*й к*о*мнате нет шк*а*фа.",
+    "U mojoj sobi nema ormara."
+   ],
+   [
+    "Я сейч*а*с д*о*ма.",
+    "Sada sam kod kuće."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Здесь нет ...",
+    "options": [
+     "стол*а*",
+     "стол",
+     "стол*е*"
+    ]
+   },
+   {
+    "question": "Кн*и*га ... на стол*е*.",
+    "options": [
+     "леж*и*т",
+     "сид*и*т",
+     "ид*ё*т"
+    ]
+   },
+   {
+    "question": "Šta znači д*о*ма?",
+    "options": [
+     "kod kuće",
+     "kuće",
+     "u domu"
+    ]
+   },
+   {
+    "question": "Šta znači кров*а*ть?",
+    "options": [
+     "krevet",
+     "krov",
+     "krv"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ukusi",
+  "topic": "Sviđa mi se",
+  "text": [
+   "„Sviđa mi se“ se slaže kao u srpskom: мне нр*а*вится, теб*е* нр*а*вится. Za više stvari je нр*а*вятся: Мне нр*а*вятся *э*ти п*е*сни.",
+   "Za ono što stalno voliš kažeš любл*ю*: Я любл*ю* м*у*зыку.",
+   "П*е*сня se peva, a pesma koju čitaš je стихотвор*е*ние."
+  ],
+  "words": [
+   [
+    "нр*а*виться",
+    "sviđati se"
+   ],
+   [
+    "п*е*сня",
+    "pesma koja se peva"
+   ],
+   [
+    "фильм",
+    "film"
+   ],
+   [
+    "м*у*зыка",
+    "muzika"
+   ],
+   [
+    "интер*е*сно",
+    "zanimljivo"
+   ],
+   [
+    "ск*у*чно",
+    "dosadno"
+   ],
+   [
+    "люб*и*мый",
+    "omiljeni"
+   ]
+  ],
+  "examples": [
+   [
+    "Мне нр*а*вится *э*та п*е*сня.",
+    "Sviđa mi se ova pesma."
+   ],
+   [
+    "Теб*е* нр*а*вятся р*у*сские ф*и*льмы?",
+    "Sviđaju li ti se ruski filmovi?"
+   ],
+   [
+    "*Э*то мой люб*и*мый фильм.",
+    "Ovo je moj omiljeni film."
+   ],
+   [
+    "Мне ск*у*чно. Дав*а*й посл*у*шаем м*у*зыку.",
+    "Dosadno mi je. Hajde da slušamo muziku."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Мне ... *э*ти ф*и*льмы.",
+    "options": [
+     "нр*а*вятся",
+     "нр*а*вится",
+     "нр*а*виться"
+    ]
+   },
+   {
+    "question": "... нр*а*вится *э*та кн*и*га?",
+    "options": [
+     "Теб*е*",
+     "Ты",
+     "Теб*я*"
+    ]
+   },
+   {
+    "question": "Šta znači ск*у*чно?",
+    "options": [
+     "dosadno",
+     "skupo",
+     "ukusno"
+    ]
+   },
+   {
+    "question": "*Э*то мой ... фильм.",
+    "options": [
+     "люб*и*мый",
+     "люб*и*мая",
+     "любл*ю*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sport",
+  "topic": "Igraš fudbal, sviraš gitaru",
+  "text": [
+   "Glagol игр*а*ть znači i „igrati“ i „svirati“. Uz igru ide в: игр*а*ть в футб*о*л. Uz instrument ide на: игр*а*ть на гит*а*ре.",
+   "„Baviti se“ je заним*а*ться, a reč posle njega odgovara na „čime“: я заним*а*юсь сп*о*ртом.",
+   "Koliko često: к*а*ждый день „svaki dan“, ч*а*сто „često“, иногд*а* „ponekad“."
+  ],
+  "words": [
+   [
+    "игр*а*ть",
+    "igrati, svirati"
+   ],
+   [
+    "заним*а*ться",
+    "baviti se"
+   ],
+   [
+    "мяч",
+    "lopta"
+   ],
+   [
+    "гит*а*ра",
+    "gitara"
+   ],
+   [
+    "ком*а*нда",
+    "tim"
+   ],
+   [
+    "ч*а*сто",
+    "često"
+   ],
+   [
+    "иногд*а*",
+    "ponekad"
+   ]
+  ],
+  "examples": [
+   [
+    "Я игр*а*ю в баскетб*о*л к*а*ждый день.",
+    "Igram košarku svaki dan."
+   ],
+   [
+    "Ты игр*а*ешь на гит*а*ре?",
+    "Sviraš li gitaru?"
+   ],
+   [
+    "Чем ты заним*а*ешься в своб*о*дное вр*е*мя?",
+    "Čime se baviš u slobodno vreme?"
+   ],
+   [
+    "Н*а*ша ком*а*нда в*ы*играла!",
+    "Naš tim je pobedio!"
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Я игр*а*ю ... футб*о*л.",
+    "options": [
+     "в",
+     "на",
+     "с"
+    ]
+   },
+   {
+    "question": "Он игр*а*ет на ...",
+    "options": [
+     "гит*а*ре",
+     "гит*а*ра",
+     "гит*а*ру"
+    ]
+   },
+   {
+    "question": "Šta znači ком*а*нда?",
+    "options": [
+     "tim",
+     "komoda",
+     "komad"
+    ]
+   },
+   {
+    "question": "Я заним*а*юсь ...",
+    "options": [
+     "сп*о*ртом",
+     "спорт",
+     "сп*о*рта"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dogovor",
+  "topic": "Kad se vidimo",
+  "text": [
+   "Predlog počinje sa дав*а*й: Дав*а*й встр*е*тимся з*а*втра. Kad si sa nekim na вы, kažeš дав*а*йте.",
+   "Lažni prijatelj: нед*е*ля je „sedmica“. Nedelja je воскрес*е*нье.",
+   "Dan ide sa в: в субб*о*ту, в воскрес*е*нье. Samo ispred вт*о*рник stoji во: во вт*о*рник.",
+   "Glagol „moći“ menja koren: я мог*у*, ты м*о*жешь, он*и* м*о*гут."
+  ],
+  "words": [
+   [
+    "встр*е*титься",
+    "naći se"
+   ],
+   [
+    "нед*е*ля",
+    "sedmica"
+   ],
+   [
+    "субб*о*та",
+    "subota"
+   ],
+   [
+    "воскрес*е*нье",
+    "nedelja"
+   ],
+   [
+    "своб*о*ден",
+    "slobodan"
+   ],
+   [
+    "гул*я*ть",
+    "šetati"
+   ],
+   [
+    "мочь",
+    "moći"
+   ]
+  ],
+  "examples": [
+   [
+    "Дав*а*й встр*е*тимся в субб*о*ту.",
+    "Hajde da se nađemo u subotu."
+   ],
+   [
+    "Ты своб*о*ден в воскрес*е*нье?",
+    "Jesi li slobodan u nedelju?"
+   ],
+   [
+    "Я не мог*у*, у мен*я* ур*о*к.",
+    "Ne mogu, imam čas."
+   ],
+   [
+    "Хорош*о*, до встр*е*чи!",
+    "Dobro, vidimo se!"
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Šta znači нед*е*ля?",
+    "options": [
+     "sedmica",
+     "nedelja",
+     "ponedeljak"
+    ]
+   },
+   {
+    "question": "Дав*а*й встр*е*тимся в ...",
+    "options": [
+     "субб*о*ту",
+     "субб*о*та",
+     "субб*о*те"
+    ]
+   },
+   {
+    "question": "Ты ... прийт*и* з*а*втра?",
+    "options": [
+     "м*о*жешь",
+     "мог*у*",
+     "мочь"
+    ]
+   },
+   {
+    "question": "Kako kažeš „u utorak“?",
+    "options": [
+     "во вт*о*рник",
+     "в вт*о*рник",
+     "на вт*о*рник"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "poziv",
+  "topic": "Ko zove i koga traži",
+  "text": [
+   "Javljaš se sa Алл*о*. Kad ti zoveš, kaži ko si: Здр*а*вствуйте, *э*то М*а*рко.",
+   "„Zvati telefonom“ je звон*и*ть, a osoba odgovara na „kome“: Я звон*ю* м*а*ме.",
+   "I mnogi Rusi greše akcenat: pravilno je он звон*и*т, na kraju."
+  ],
+  "words": [
+   [
+    "звон*и*ть",
+    "zvati telefonom"
+   ],
+   [
+    "звон*о*к",
+    "poziv"
+   ],
+   [
+    "сообщ*е*ние",
+    "poruka"
+   ],
+   [
+    "п*о*зже",
+    "kasnije"
+   ],
+   [
+    "з*а*нят",
+    "zauzet"
+   ],
+   [
+    "сл*ы*шать",
+    "čuti"
+   ]
+  ],
+  "examples": [
+   [
+    "Алл*о*! Кто *э*то?",
+    "Halo! Ko je to?"
+   ],
+   [
+    "*Э*то М*а*рко. М*о*жно *А*нну?",
+    "Ovde Marko. Mogu li da dobijem Anu?"
+   ],
+   [
+    "Е*ё* сейч*а*с нет. Что ей перед*а*ть?",
+    "Sada nije tu. Šta da joj prenesem?"
+   ],
+   [
+    "Я вас пл*о*хо сл*ы*шу.",
+    "Slabo vas čujem."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Я звон*ю* ...",
+    "options": [
+     "м*а*ме",
+     "м*а*ма",
+     "м*а*му"
+    ]
+   },
+   {
+    "question": "Kako se pravilno kaže „on zove“?",
+    "options": [
+     "он звон*и*т",
+     "он зв*о*нит",
+     "он звон*е*т"
+    ]
+   },
+   {
+    "question": "Šta znači Я перезвон*ю* п*о*зже?",
+    "options": [
+     "Pozvaću kasnije",
+     "Zvao sam ranije",
+     "Zakasniću"
+    ]
+   },
+   {
+    "question": "Я вас пл*о*хо ...",
+    "options": [
+     "сл*ы*шу",
+     "сл*ы*шит",
+     "сл*ы*шать"
+    ]
+   }
+  ]
+ },
+ {
   "id": "kasa",
   "topic": "Treba mi, može, dajte",
   "text": [
@@ -811,6 +1445,370 @@
   ]
  },
  {
+  "id": "taksi",
+  "topic": "Recite gde idete",
+  "text": [
+   "Cilj vožnje odgovara na „kuda“: мне н*у*жно в центр, на вокз*а*л, в гост*и*ницу.",
+   "Vozaču se obraćaš sa вы, pa molba ima -те: Останов*и*те здесь. Подожд*и*те мин*у*ту.",
+   "Koliko se vozi pitaš Ск*о*лько *е*хать?, a odgovor je, na primer, дв*а*дцать мин*у*т. Lažni prijatelj: вод*и*тель je „vozač“."
+  ],
+  "words": [
+   [
+    "*а*дрес",
+    "adresa"
+   ],
+   [
+    "центр",
+    "centar"
+   ],
+   [
+    "маш*и*на",
+    "auto"
+   ],
+   [
+    "вод*и*тель",
+    "vozač"
+   ],
+   [
+    "мин*у*та",
+    "minut"
+   ],
+   [
+    "б*ы*стро",
+    "brzo"
+   ],
+   [
+    "останов*и*ть",
+    "zaustaviti"
+   ]
+  ],
+  "examples": [
+   [
+    "Здр*а*вствуйте! Мне н*у*жно на вокз*а*л.",
+    "Dobar dan! Treba mi do stanice."
+   ],
+   [
+    "Вот *а*дрес.",
+    "Evo adrese."
+   ],
+   [
+    "Ск*о*лько *е*хать до ц*е*нтра?",
+    "Koliko se vozi do centra?"
+   ],
+   [
+    "Останов*и*те здесь, пож*а*луйста.",
+    "Stanite ovde, molim vas."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Šta znači вод*и*тель?",
+    "options": [
+     "vozač",
+     "vodič",
+     "voditelj"
+    ]
+   },
+   {
+    "question": "Мне н*у*жно в ...",
+    "options": [
+     "гост*и*ницу",
+     "гост*и*нице",
+     "гост*и*ница"
+    ]
+   },
+   {
+    "question": "*Е*хать дв*а*дцать ...",
+    "options": [
+     "мин*у*т",
+     "мин*у*ты",
+     "мин*у*та"
+    ]
+   },
+   {
+    "question": "Moliš vozača da stane.",
+    "options": [
+     "Останов*и*те здесь",
+     "Останов*и*ть здесь",
+     "Останов*и*л здесь"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "voz",
+  "topic": "Karta do Moskve",
+  "text": [
+   "Karta je бил*е*т, a cilj ide sa до i menja oblik: Москв*а*, a бил*е*т до Москв*ы*.",
+   "Za voz kažeš п*о*езд отправл*я*ется „voz polazi“ i п*о*езд прибыв*а*ет „voz stiže“.",
+   "Povratna karta je бил*е*т туд*а* и обр*а*тно, doslovno „tamo i nazad“."
+  ],
+  "words": [
+   [
+    "вокз*а*л",
+    "železnička stanica"
+   ],
+   [
+    "п*о*езд",
+    "voz"
+   ],
+   [
+    "бил*е*т",
+    "karta"
+   ],
+   [
+    "платф*о*рма",
+    "peron"
+   ],
+   [
+    "ваг*о*н",
+    "vagon"
+   ],
+   [
+    "м*е*сто",
+    "mesto"
+   ],
+   [
+    "обр*а*тно",
+    "nazad"
+   ]
+  ],
+  "examples": [
+   [
+    "Од*и*н бил*е*т до Москв*ы*, пож*а*луйста.",
+    "Jednu kartu do Moskve, molim."
+   ],
+   [
+    "Туд*а* и обр*а*тно.",
+    "U oba pravca."
+   ],
+   [
+    "Когд*а* отправл*я*ется п*о*езд?",
+    "Kada polazi voz?"
+   ],
+   [
+    "Ваш ваг*о*н п*я*тый, м*е*сто дес*я*тое.",
+    "Vaš vagon je peti, mesto deseto."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Од*и*н бил*е*т до ...",
+    "options": [
+     "Москв*ы*",
+     "Москв*а*",
+     "Москв*у*"
+    ]
+   },
+   {
+    "question": "Šta znači п*о*езд?",
+    "options": [
+     "voz",
+     "pojas",
+     "poseta"
+    ]
+   },
+   {
+    "question": "Povratna karta je бил*е*т ...",
+    "options": [
+     "туд*а* и обр*а*тно",
+     "там и здесь",
+     "нал*е*во и напр*а*во"
+    ]
+   },
+   {
+    "question": "П*о*езд ... в д*е*вять час*о*в.",
+    "options": [
+     "отправл*я*ется",
+     "отправл*я*ются",
+     "отправл*я*ться"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "odeca",
+  "topic": "Veličina, boja i proba",
+  "text": [
+   "Pridev se slaže sa imenicom: ч*ё*рный шарф, ч*ё*рная к*у*ртка, ч*ё*рное пальт*о*, ч*ё*рные бот*и*нки.",
+   "Kad ti nešto stoji kako treba, kažeš Мне подх*о*дит. Kad uzimaš, kažeš Я бер*у*.",
+   "Dve slične reči: кр*а*сный je „crven“, a крас*и*вый „lep“."
+  ],
+  "words": [
+   [
+    "к*у*ртка",
+    "jakna"
+   ],
+   [
+    "руб*а*шка",
+    "košulja"
+   ],
+   [
+    "бот*и*нки",
+    "cipele"
+   ],
+   [
+    "разм*е*р",
+    "veličina"
+   ],
+   [
+    "цвет",
+    "boja"
+   ],
+   [
+    "прим*е*рить",
+    "probati odeću"
+   ],
+   [
+    "кр*а*сный",
+    "crven"
+   ]
+  ],
+  "examples": [
+   [
+    "М*о*жно прим*е*рить *э*ту к*у*ртку?",
+    "Mogu li da probam ovu jaknu?"
+   ],
+   [
+    "У вас есть друг*о*й разм*е*р?",
+    "Imate li drugu veličinu?"
+   ],
+   [
+    "Мне нр*а*вится ч*ё*рный цвет.",
+    "Sviđa mi se crna boja."
+   ],
+   [
+    "Мне подх*о*дит, я бер*у*.",
+    "Odgovara mi, uzimam."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Мне нр*а*вится ч*ё*рная ...",
+    "options": [
+     "к*у*ртка",
+     "шарф",
+     "пальт*о*"
+    ]
+   },
+   {
+    "question": "Šta znači кр*а*сный?",
+    "options": [
+     "crven",
+     "krasan",
+     "plav"
+    ]
+   },
+   {
+    "question": "М*о*жно прим*е*рить *э*ту ...?",
+    "options": [
+     "к*у*ртку",
+     "к*у*ртка",
+     "к*у*ртки"
+    ]
+   },
+   {
+    "question": "Мне *э*то ...",
+    "options": [
+     "подх*о*дит",
+     "подх*о*дишь",
+     "подход*и*ть"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pomoc",
+  "topic": "Izgubio sam pasoš",
+  "text": [
+   "U prošlom vremenu se čuje ko govori: muškarac kaže я потер*я*л, a žena я потер*я*ла. Isto je я заб*ы*л i я заб*ы*ла.",
+   "Izgubljena stvar odgovara na „koga, šta“: с*у*мка, a я потер*я*л с*у*мку.",
+   "Kad zalutaš, kažeš Я заблуд*и*лся, a žena Я заблуд*и*лась. Broj za hitne slučajeve u Rusiji je 112."
+  ],
+  "words": [
+   [
+    "потер*я*ть",
+    "izgubiti"
+   ],
+   [
+    "заб*ы*ть",
+    "zaboraviti"
+   ],
+   [
+    "пом*о*чь",
+    "pomoći"
+   ],
+   [
+    "п*а*спорт",
+    "pasoš"
+   ],
+   [
+    "с*у*мка",
+    "torba"
+   ],
+   [
+    "пол*и*ция",
+    "policija"
+   ],
+   [
+    "случ*и*ться",
+    "dogoditi se"
+   ]
+  ],
+  "examples": [
+   [
+    "Извин*и*те, вы м*о*жете мне пом*о*чь?",
+    "Izvinite, možete li da mi pomognete?"
+   ],
+   [
+    "Я потер*я*л с*у*мку в метр*о*.",
+    "Izgubio sam torbu u metrou."
+   ],
+   [
+    "Что случ*и*лось?",
+    "Šta se dogodilo?"
+   ],
+   [
+    "Я заблуд*и*лся. Где мы сейч*а*с?",
+    "Zalutao sam. Gde smo sada?"
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Devojka je izgubila torbu. Šta kaže?",
+    "options": [
+     "Я потер*я*ла с*у*мку",
+     "Я потер*я*л с*у*мку",
+     "Я потер*я*ла с*у*мка"
+    ]
+   },
+   {
+    "question": "Šta znači Я заб*ы*л п*а*спорт?",
+    "options": [
+     "Zaboravio sam pasoš",
+     "Izgubio sam pasoš",
+     "Našao sam pasoš"
+    ]
+   },
+   {
+    "question": "Вы м*о*жете мне ...?",
+    "options": [
+     "пом*о*чь",
+     "п*о*мощь",
+     "помог*у*"
+    ]
+   },
+   {
+    "question": "Что ...?",
+    "options": [
+     "случ*и*лось",
+     "случ*и*лся",
+     "случ*и*ться"
+    ]
+   }
+  ]
+ },
+ {
   "id": "manastir-dolazak",
   "topic": "Odakle dolaziš i kako se obraćaš",
   "text": [
@@ -1079,6 +2077,188 @@
      "ж*и*ли",
      "жил",
      "жил*а*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "manastir-praznik",
+  "topic": "Kako se čestita praznik",
+  "text": [
+   "Svaka čestitka ide sa с, jer je skraćena od „čestitam sa“: С пр*а*здником! С Рождеств*о*м! С днём рожд*е*ния!",
+   "Na Vaskrs se kaže Христ*о*с воскр*е*се!, a odgovara Во*и*стину воскр*е*се!",
+   "Kad nekome nešto želiš, reč menja oblik: здор*о*вье, a Жел*а*ю вам здор*о*вья. Reč мир znači i „mir“ i „svet“."
+  ],
+  "words": [
+   [
+    "пр*а*здник",
+    "praznik"
+   ],
+   [
+    "П*а*сха",
+    "Vaskrs"
+   ],
+   [
+    "Рождеств*о*",
+    "Božić"
+   ],
+   [
+    "поздравл*я*ть",
+    "čestitati"
+   ],
+   [
+    "жел*а*ть",
+    "želeti"
+   ],
+   [
+    "мир",
+    "mir, svet"
+   ],
+   [
+    "свеч*а*",
+    "sveća"
+   ]
+  ],
+  "examples": [
+   [
+    "Поздравл*я*ю вас с пр*а*здником!",
+    "Čestitam vam praznik!"
+   ],
+   [
+    "Христ*о*с воскр*е*се! Во*и*стину воскр*е*се!",
+    "Hristos vaskrse! Vaistinu vaskrse!"
+   ],
+   [
+    "Жел*а*ю вам здор*о*вья и м*и*ра.",
+    "Želim vam zdravlje i mir."
+   ],
+   [
+    "Я хоч*у* пост*а*вить свеч*у*.",
+    "Želim da upalim sveću."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Поздравл*я*ю вас с ...!",
+    "options": [
+     "пр*а*здником",
+     "пр*а*здник",
+     "пр*а*здника"
+    ]
+   },
+   {
+    "question": "Kako odgovaraš na Христ*о*с воскр*е*се?",
+    "options": [
+     "Во*и*стину воскр*е*се!",
+     "Спас*и*бо, и вам!",
+     "С днём рожд*е*ния!"
+    ]
+   },
+   {
+    "question": "Šta znači П*а*сха?",
+    "options": [
+     "Vaskrs",
+     "Božić",
+     "post"
+    ]
+   },
+   {
+    "question": "Жел*а*ю вам ...",
+    "options": [
+     "здор*о*вья",
+     "здор*о*вье",
+     "здор*о*вьем"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "manastir-odlazak",
+  "topic": "Hvala i do viđenja",
+  "text": [
+   "„Hvala za“ je спас*и*бо за, a reč odgovara na „koga, šta“: спас*и*бо за тр*а*пезу, спас*и*бо за п*о*мощь.",
+   "Kad znaš da ćete se videti, kažeš До свид*а*ния. Kad se praštaš zauvek, kažeš Прощ*а*йте.",
+   "Akcenat menja značenje: дор*о*га je „put“, a дорог*а* znači „skupa“ ili „draga“."
+  ],
+  "words": [
+   [
+    "уезж*а*ть",
+    "odlaziti vozilom"
+   ],
+   [
+    "верн*у*ться",
+    "vratiti se"
+   ],
+   [
+    "дор*о*га",
+    "put"
+   ],
+   [
+    "п*о*мощь",
+    "pomoć"
+   ],
+   [
+    "благодар*и*ть",
+    "zahvaljivati"
+   ],
+   [
+    "п*о*мнить",
+    "pamtiti"
+   ],
+   [
+    "прост*и*ть",
+    "oprostiti"
+   ]
+  ],
+  "examples": [
+   [
+    "З*а*втра я уезж*а*ю дом*о*й.",
+    "Sutra idem kući."
+   ],
+   [
+    "Спас*и*бо за всё, *о*тче.",
+    "Hvala za sve, oče."
+   ],
+   [
+    "Я хоч*у* верн*у*ться сюд*а*.",
+    "Želim da se vratim ovamo."
+   ],
+   [
+    "Я б*у*ду п*о*мнить *э*то м*е*сто.",
+    "Pamtiću ovo mesto."
+   ]
+  ],
+  "quiz": [
+   {
+    "question": "Спас*и*бо за ...",
+    "options": [
+     "тр*а*пезу",
+     "тр*а*пеза",
+     "тр*а*пезой"
+    ]
+   },
+   {
+    "question": "Šta znači дор*о*га?",
+    "options": [
+     "put",
+     "skupa",
+     "draga"
+    ]
+   },
+   {
+    "question": "З*а*втра я ... дом*о*й.",
+    "options": [
+     "уезж*а*ю",
+     "уезж*а*ет",
+     "уезж*а*ть"
+    ]
+   },
+   {
+    "question": "Praštaš se sa monahom i vraćaš se dogodine.",
+    "options": [
+     "До свид*а*ния, *о*тче",
+     "Прив*е*т, *о*тче",
+     "Прощ*а*йте, *о*тче"
     ]
    }
   ]

@@ -1,14 +1,15 @@
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { api } from "../api/client.ts";
 import { CONJUGATIONS, POS } from "../api/types.ts";
+import { Ikona } from "../components/Ikona.tsx";
 import { Ruski } from "../components/Ruski.tsx";
+import { Zaglavlje } from "../components/Zaglavlje.tsx";
 import { shareFile } from "../lib/shareFile.ts";
 import { useLoad } from "../lib/useLoad.ts";
 import { grammar } from "../lib/words.ts";
 
 export function Recnik() {
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
   const query = params.toString();
   const { data: words, error } = useLoad(query, () => api.words(params), 150);
   const { data: lessons } = useLoad("lekcije", api.lessons);
@@ -26,102 +27,120 @@ export function Recnik() {
 
   return (
     <>
-      <div className="alatke">
-        <div className="polje pretraga">
-          <label htmlFor="q">Pretraga na srpskom ili ruskom</label>
-          <input id="q" type="search" value={params.get("q") ?? ""} onChange={(e) => setFilter("q", e.target.value)} />
+      <Zaglavlje>
+        <div className="naslov-red">
+          <h1>Rečnik</h1>
+          <Link to="/recnik/nova" className="dugme">
+            <Ikona ime="plus" />
+            Dodaj reč
+          </Link>
         </div>
-        <Link to="/recnik/nova" className="dugme">
-          Dodaj reč
-        </Link>
-      </div>
-
-      <div className="filteri">
-        <select aria-label="Lekcija" value={params.get("lesson_id") ?? ""} onChange={(e) => setFilter("lesson_id", e.target.value)}>
-          <option value="">Sve lekcije</option>
-          {lessons?.map((lesson) => (
-            <option key={lesson.id} value={lesson.id}>
-              {lesson.title}
-            </option>
-          ))}
-        </select>
-        <select aria-label="Vrsta reči" value={params.get("pos") ?? ""} onChange={(e) => setFilter("pos", e.target.value)}>
-          <option value="">Sve vrste reči</option>
-          {POS.map((pos) => (
-            <option key={pos}>{pos}</option>
-          ))}
-        </select>
-        <select
-          aria-label="Konjugacija"
-          value={params.get("conjugation") ?? ""}
-          onChange={(e) => setFilter("conjugation", e.target.value)}
-        >
-          <option value="">Sve konjugacije</option>
-          {CONJUGATIONS.map((conjugation) => (
-            <option key={conjugation}>{conjugation}</option>
-          ))}
-        </select>
-        <label className="kvadratic">
+        <label className="pretraga">
+          <Ikona ime="lupa" />
+          <span className="citac">Pretraga na srpskom ili ruskom</span>
           <input
-            type="checkbox"
-            checked={params.get("unverified") === "true"}
-            onChange={(e) => setFilter("unverified", e.target.checked ? "true" : "")}
+            type="search"
+            placeholder="Traži na srpskom ili ruskom"
+            value={params.get("q") ?? ""}
+            onChange={(e) => setFilter("q", e.target.value)}
           />
-          Samo neproverene
         </label>
-      </div>
+      </Zaglavlje>
 
-      {error && (
-        <p className="greska" role="alert">
-          {error}
-        </p>
-      )}
-
-      {words && words.length > 0 && (
-        <table className="reci">
-          <thead>
-            <tr>
-              <th scope="col">Reč</th>
-              <th scope="col">Prevod</th>
-              <th scope="col">Konjugacija ili rod</th>
-              <th scope="col">Lekcija</th>
-              <th scope="col">Akcenat</th>
-            </tr>
-          </thead>
-          <tbody>
-            {words.map((word) => (
-              <tr key={word.id} onClick={() => navigate(`/recnik/${word.id}`)}>
-                <td className="rec">
-                  <Link to={`/recnik/${word.id}`} onClick={(e) => e.stopPropagation()}>
-                    <Ruski text={word.accented} />
-                  </Link>
-                  {word.status === "predlog" && <span className="oznaka">predlog</span>}
-                </td>
-                <td>{word.translations.join(", ")}</td>
-                <td className="sporedno">{grammar(word) || word.pos}</td>
-                <td className="sporedno">{word.lesson?.title}</td>
-                <td className={word.accent_status === "proveren" ? "sporedno" : "upozorenje"}>
-                  {word.accent_status}
-                </td>
-              </tr>
+      <div className="strana">
+        <div className="filteri">
+          <select
+            aria-label="Lekcija"
+            value={params.get("lesson_id") ?? ""}
+            onChange={(e) => setFilter("lesson_id", e.target.value)}
+          >
+            <option value="">Sve lekcije</option>
+            {lessons?.map((lesson) => (
+              <option key={lesson.id} value={lesson.id}>
+                {lesson.title}
+              </option>
             ))}
-          </tbody>
-        </table>
-      )}
+          </select>
+          <select
+            aria-label="Vrsta reči"
+            value={params.get("pos") ?? ""}
+            onChange={(e) => setFilter("pos", e.target.value)}
+          >
+            <option value="">Sve vrste reči</option>
+            {POS.map((pos) => (
+              <option key={pos}>{pos}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Konjugacija"
+            value={params.get("conjugation") ?? ""}
+            onChange={(e) => setFilter("conjugation", e.target.value)}
+          >
+            <option value="">Sve konjugacije</option>
+            {CONJUGATIONS.map((conjugation) => (
+              <option key={conjugation}>{conjugation}</option>
+            ))}
+          </select>
+          <label className="kvadratic">
+            <input
+              type="checkbox"
+              checked={params.get("unverified") === "true"}
+              onChange={(e) => setFilter("unverified", e.target.checked ? "true" : "")}
+            />
+            Samo neproverene
+          </label>
+        </div>
 
-      {words?.length === 0 && (
-        <p className="prazno">
-          {query ? "Nijedna reč ne odgovara pretrazi. Promeni upit ili filtere." : "Rečnik je prazan. Dodaj prvu reč sa časa."}
-        </p>
-      )}
+        {error && (
+          <p className="greska" role="alert">
+            {error}
+          </p>
+        )}
 
-      {words && words.length > 0 && (
-        <p className="podnozje">
-          <button type="button" className="tiho" onClick={async () => shareFile("recnik.csv", await api.csv(), "text/csv")}>
-            Izvezi rečnik za Excel
-          </button>
-        </p>
-      )}
+        {words && words.length > 0 && (
+          <ul className="reci">
+            {words.map((word) => (
+              <li key={word.id}>
+                <Link to={`/recnik/${word.id}`}>
+                  <Ruski text={word.accented} />
+                  <span>{word.translations.join(", ")}</span>
+                  <span className="sporedno">{grammar(word) || word.pos}</span>
+                  {(word.status === "predlog" || word.accent_status !== "proveren") && (
+                    <span className="upozorenje">
+                      {[
+                        word.status === "predlog" && "predlog",
+                        word.accent_status !== "proveren" && `akcenat ${word.accent_status}`,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {words?.length === 0 && (
+          <p className="prazno">
+            {query
+              ? "Nijedna reč ne odgovara pretrazi. Promeni upit ili filtere."
+              : "Rečnik je prazan. Reči same ulaze kad završiš lekciju, priču ili razgovor."}
+          </p>
+        )}
+
+        {words && words.length > 0 && (
+          <p className="podnozje">
+            <button
+              type="button"
+              className="tiho"
+              onClick={async () => shareFile("recnik.csv", await api.csv(), "text/csv")}
+            >
+              Izvezi rečnik za Excel
+            </button>
+          </p>
+        )}
+      </div>
     </>
   );
 }

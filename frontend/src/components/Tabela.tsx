@@ -9,10 +9,10 @@ interface Props {
   missing: string[];
 }
 
-/** Oblici kao u svesci: oznake levo od margine, oblici desno. */
+/** Oznake levo, oblici desno. */
 export function Tabela({ title, slots, forms, missing }: Props) {
   return (
-    <table className="sveska">
+    <table className="oblici">
       <caption>{title}</caption>
       <tbody>
         {slots.map(({ key, label, russian }) => (

@@ -1,6 +1,7 @@
 import { ApiError } from "../api/error.ts";
 import type { Baza } from "./baza.ts";
 import { readProgress, writeProgress } from "./napredak.ts";
+import { readSkupljeno, writeSkupljeno } from "./skupljac.ts";
 
 const CONTENT = ["reci", "lekcije", "razgovori"] as const;
 
@@ -12,6 +13,7 @@ export async function makeBackup(baza: Baza): Promise<string> {
     verzija: 1,
     napravljeno: new Date().toISOString(),
     napredak: await readProgress(baza),
+    obrisane: (await readSkupljeno(baza)).obrisane,
     ...Object.fromEntries(CONTENT.map((store, i) => [store, content[i]])),
   });
 }
@@ -33,5 +35,6 @@ export async function restoreBackup(baza: Baza, text: string): Promise<{ words: 
   const { lessons, stories } = (file.napredak ?? {}) as Record<string, unknown>;
   const ids = (value: unknown) => (Array.isArray(value) ? value.filter((id) => typeof id === "string") : []);
   await writeProgress(baza, { lessons: ids(lessons), stories: ids(stories) });
+  await writeSkupljeno(baza, { ceka: [], obrisane: ids(file.obrisane) });
   return { words: (file.reci as object[]).length };
 }

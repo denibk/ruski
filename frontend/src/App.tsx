@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from "react-router";
+import { Ikona, type ImeIkone } from "./components/Ikona.tsx";
+import { zapamtiStranu } from "./lib/prethodna.ts";
 import { LekcijaStrana } from "./pages/Lekcija.tsx";
 import { Lekcije } from "./pages/Lekcije.tsx";
 import { Pocetna } from "./pages/Pocetna.tsx";
@@ -13,16 +15,14 @@ import { Recnik } from "./pages/Recnik.tsx";
 import { Rec } from "./pages/Rec.tsx";
 import { UnosReci } from "./pages/UnosReci.tsx";
 
-type Tema = "svetla" | "tamna";
-
-function trenutnaTema(): Tema {
-  const saved = localStorage.getItem("tema");
-  if (saved === "svetla" || saved === "tamna") return saved;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "tamna" : "svetla";
-}
+const MENI: [put: string, ime: ImeIkone, naziv: string][] = [
+  ["/", "pocetna", "Početna"],
+  ["/lekcije", "lekcije", "Lekcije"],
+  ["/price", "price", "Priče"],
+  ["/recnik", "recnik", "Rečnik"],
+];
 
 export function App() {
-  const [tema, setTema] = useState(trenutnaTema);
   // Tokom razgovora nema menija, da ga slučajan dodir ne prekine.
   const { phase } = useConversation();
   const { pathname } = useLocation();
@@ -30,51 +30,13 @@ export function App() {
 
   // Nova strana počinje od vrha, a povratak ostaje gde je bio.
   const navigation = useNavigationType();
-  useEffect(() => {
+  useLayoutEffect(() => {
+    zapamtiStranu(pathname);
     if (navigation !== "POP") scrollTo(0, 0);
   }, [pathname, navigation]);
 
-  useEffect(() => {
-    const system = matchMedia("(prefers-color-scheme: dark)");
-    const follow = () => setTema(trenutnaTema());
-    system.addEventListener("change", follow);
-    return () => system.removeEventListener("change", follow);
-  }, []);
-
-  const promeniTemu = () => {
-    const next: Tema = tema === "tamna" ? "svetla" : "tamna";
-    document.documentElement.dataset.tema = next;
-    localStorage.setItem("tema", next);
-    setTema(next);
-  };
-
   return (
     <>
-      {!uRazgovoru && (
-        <header className="vrh">
-          <nav>
-            <NavLink to="/" end>
-              Početna
-            </NavLink>
-            <NavLink to="/lekcije">Lekcije</NavLink>
-            <NavLink to="/price">Priče</NavLink>
-            <NavLink to="/recnik">Rečnik</NavLink>
-            <NavLink to="/podesavanja">Podešavanja</NavLink>
-          </nav>
-          <button type="button" className="tiho" onClick={promeniTemu}>
-            {tema === "tamna" ? "Svetla tema" : "Tamna tema"}
-          </button>
-        </header>
-      )}
-      {!uRazgovoru && ["slušam", "govorim", "prekid"].includes(phase) && (
-        <div className="traje" role="status">
-          <span>Razgovor još traje.</span>
-          <Link to="/razgovor">Vrati se</Link>
-          <button type="button" className="tiho" onClick={() => conversation.end()}>
-            Završi
-          </button>
-        </div>
-      )}
       <main>
         <Routes>
           <Route path="/" element={<Pocetna />} />
@@ -92,6 +54,27 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      {!uRazgovoru && (
+        <div className="dole">
+          {["slušam", "govorim", "prekid"].includes(phase) && (
+            <div className="traje" role="status">
+              <span>Razgovor još traje.</span>
+              <Link to="/razgovor">Vrati se</Link>
+              <button type="button" onClick={() => conversation.end()}>
+                Završi
+              </button>
+            </div>
+          )}
+          <nav>
+            {MENI.map(([put, ime, naziv]) => (
+              <NavLink key={put} to={put} end={put === "/"}>
+                <Ikona ime={ime} />
+                {naziv}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      )}
     </>
   );
 }

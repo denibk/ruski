@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, api } from "../api/client.ts";
 import { ASPECTS, CONJUGATIONS, type Difference, GENDERS, type Issue, POS, type Word } from "../api/types.ts";
 import { AccentInput } from "../components/AccentInput.tsx";
+import { Zaglavlje } from "../components/Zaglavlje.tsx";
 import { Razlike } from "../components/Razlike.tsx";
 import { Ruski } from "../components/Ruski.tsx";
 import { applyOption, parse } from "../lib/accent.ts";
@@ -43,7 +44,12 @@ function Greske({ id, issues }: { id: string; issues: Issue[] }) {
 export function UnosReci() {
   const { id } = useParams();
   const { data: word, error } = useLoad(id ?? null, () => api.word(Number(id)));
-  if (error) return <p className="greska" role="alert">{error}</p>;
+  if (error)
+    return (
+      <p className="greska" role="alert">
+        {error}
+      </p>
+    );
   if (id && !word) return null;
   return <Forma id={id} initial={word ? fromWord(word) : EMPTY} />;
 }
@@ -72,11 +78,7 @@ function Forma({ id, initial }: { id?: string; initial: WordForm }) {
   const { data: suggestions } = useLoad(typed || null, () => api.suggest(typed), 300);
 
   const input = toInput(form, "potvrđeno");
-  const { data: check } = useLoad(
-    input && JSON.stringify(input),
-    () => api.check(input!),
-    300,
-  );
+  const { data: check } = useLoad(input && JSON.stringify(input), () => api.check(input!), 300);
 
   const issues = submitted ? (check?.issues ?? []) : [];
   const of = (field: string) => issues.filter((issue) => issue.field === field);
@@ -136,7 +138,7 @@ function Forma({ id, initial }: { id?: string; initial: WordForm }) {
   };
 
   const formTable = (title: string, slots: Slot[]) => (
-    <table className="sveska unos">
+    <table className="oblici unos">
       <caption>{title}</caption>
       <tbody>
         {slots.map(({ key, label, russian }) => {
@@ -162,7 +164,9 @@ function Forma({ id, initial }: { id?: string; initial: WordForm }) {
                       type="checkbox"
                       checked={missing}
                       onChange={(e) =>
-                        set({ missing: e.target.checked ? [...form.missing, key] : form.missing.filter((s) => s !== key) })
+                        set({
+                          missing: e.target.checked ? [...form.missing, key] : form.missing.filter((s) => s !== key),
+                        })
                       }
                     />
                     ne postoji
@@ -178,242 +182,264 @@ function Forma({ id, initial }: { id?: string; initial: WordForm }) {
   );
 
   return (
-    <form className="forma" onSubmit={submit} noValidate>
-      <h1>{id ? "Izmena reči" : "Nova reč"}</h1>
-
-      <Polje
-        id="accented"
-        label="Ruska reč"
-        hint="Upiši reč, pa klikni na naglašeni samoglasnik. Dve ispravne varijante razdvoji kosom crtom."
-        issues={of("accented")}
-      >
-        <AccentInput
+    <>
+      <Zaglavlje nazad={id ? `/recnik/${id}` : "/recnik"}>
+        <h1>{id ? "Izmena reči" : "Nova reč"}</h1>
+      </Zaglavlje>
+      <form className="strana forma" onSubmit={submit} noValidate>
+        <Polje
           id="accented"
-          value={form.accented}
-          onChange={(accented) => set({ accented })}
-          invalid={of("accented").length > 0}
-          describedBy="accented-greska"
-          autoFocus={!id}
-        />
-      </Polje>
-
-      {suggestions && suggestions.length > 0 && (
-        <section className="predlozi" aria-label="Nađeno u izvoru">
-          {suggestions.map((suggestion, i) => (
-            <div key={i}>
-              <Ruski text={suggestion.accented} />
-              <span className="sporedno">
-                {[suggestion.pos, grammar(suggestion)].filter(Boolean).join(", ")}
-                {suggestion.translation_en && ` (engleski: ${suggestion.translation_en})`}
-              </span>
-              <button type="button" className="tiho" onClick={() => set(withSuggestion(form, suggestion))}>
-                Popuni iz izvora
-              </button>
-            </div>
-          ))}
-        </section>
-      )}
-
-      {check && (
-        <p className={check.accent_status === "proveren" ? "sporedno" : "upozorenje"} aria-live="polite">
-          {ACCENT_STATUS[check.accent_status]}
-        </p>
-      )}
-      {check && <Razlike differences={check.differences} onTake={take} />}
-
-      <div className="red">
-        <Polje id="translations" label="Prevod" hint="Više značenja razdvoji zarezom." issues={of("translations")}>
-          <input
-            id="translations"
-            value={form.translations}
-            onChange={(e) => set({ translations: e.target.value })}
-            aria-describedby="translations-greska"
+          label="Ruska reč"
+          hint="Upiši reč, pa klikni na naglašeni samoglasnik. Dve ispravne varijante razdvoji kosom crtom."
+          issues={of("accented")}
+        >
+          <AccentInput
+            id="accented"
+            value={form.accented}
+            onChange={(accented) => set({ accented })}
+            invalid={of("accented").length > 0}
+            describedBy="accented-greska"
+            autoFocus={!id}
           />
         </Polje>
-        <Polje id="pos" label="Vrsta reči">
-          <select id="pos" value={form.pos} onChange={(e) => set({ pos: e.target.value as WordForm["pos"] })}>
-            <option value="">Izaberi</option>
-            {POS.map((pos) => (
-              <option key={pos}>{pos}</option>
+
+        {suggestions && suggestions.length > 0 && (
+          <section className="predlozi" aria-label="Nađeno u izvoru">
+            {suggestions.map((suggestion, i) => (
+              <div key={i}>
+                <Ruski text={suggestion.accented} />
+                <span className="sporedno">
+                  {[suggestion.pos, grammar(suggestion)].filter(Boolean).join(", ")}
+                  {suggestion.translation_en && ` (engleski: ${suggestion.translation_en})`}
+                </span>
+                <button type="button" className="tiho" onClick={() => set(withSuggestion(form, suggestion))}>
+                  Popuni iz izvora
+                </button>
+              </div>
             ))}
-          </select>
-        </Polje>
-      </div>
+          </section>
+        )}
 
-      {form.pos === "glagol" && (
-        <>
-          <div className="red">
-            <Polje id="aspect" label="Vid">
-              <select id="aspect" value={form.aspect} onChange={(e) => set({ aspect: e.target.value as WordForm["aspect"] })}>
-                <option value="">Nije izabran</option>
-                {ASPECTS.map((aspect) => (
-                  <option key={aspect}>{aspect}</option>
-                ))}
-              </select>
-            </Polje>
-            <Polje id="aspect_partner" label="Vidski parnjak" issues={of("aspect_partner")}>
-              <AccentInput id="aspect_partner" value={form.partner} onChange={(partner) => set({ partner })} />
-            </Polje>
-          </div>
-          <div className="tabele">
-            {formTable(presentTitle(form.aspect, form.accented), PRESENT)}
-            {formTable("Prošlo vreme", PAST)}
-          </div>
-          {form.forms.sg2 && form.forms.pl3 ? (
-            <p>
-              Po oblicima: {check?.conjugation ? grammar({ ...check, gender: null }) : "konjugacija još nije jasna"}
-            </p>
-          ) : (
-            <Polje
-              id="conjugation"
-              label="Konjugacija"
-              hint="Kad uneseš oblike za ti i oni, određuje se sama."
-              issues={of("conjugation")}
-            >
-              <select
-                id="conjugation"
-                value={form.conjugation}
-                onChange={(e) => set({ conjugation: e.target.value as WordForm["conjugation"] })}
-              >
-                <option value="">Izaberi</option>
-                {CONJUGATIONS.map((conjugation) => (
-                  <option key={conjugation}>{conjugation}</option>
-                ))}
-              </select>
-            </Polje>
-          )}
-        </>
-      )}
+        {check && (
+          <p className={check.accent_status === "proveren" ? "sporedno" : "upozorenje"} aria-live="polite">
+            {ACCENT_STATUS[check.accent_status]}
+          </p>
+        )}
+        {check && <Razlike differences={check.differences} onTake={take} />}
 
-      {form.pos === "imenica" && (
-        <>
-          <Polje id="gender" label="Rod" issues={of("gender")}>
-            <select id="gender" value={form.gender} onChange={(e) => set({ gender: e.target.value as WordForm["gender"] })}>
+        <div className="red">
+          <Polje id="translations" label="Prevod" hint="Više značenja razdvoji zarezom." issues={of("translations")}>
+            <input
+              id="translations"
+              value={form.translations}
+              onChange={(e) => set({ translations: e.target.value })}
+              aria-describedby="translations-greska"
+            />
+          </Polje>
+          <Polje id="pos" label="Vrsta reči">
+            <select id="pos" value={form.pos} onChange={(e) => set({ pos: e.target.value as WordForm["pos"] })}>
               <option value="">Izaberi</option>
-              {GENDERS.map((gender) => (
-                <option key={gender} value={gender}>
-                  {gender === "množina" ? "samo množina" : gender}
-                </option>
+              {POS.map((pos) => (
+                <option key={pos}>{pos}</option>
               ))}
             </select>
           </Polje>
-          {formTable("Oblici", NOUN)}
-        </>
-      )}
+        </div>
 
-      <Polje id="example_ru" label="Primer na ruskom" issues={of("example_ru")}>
-        <AccentInput
-          id="example_ru"
-          multiline
-          value={form.exampleRu}
-          onChange={(exampleRu) => set({ exampleRu })}
-          invalid={of("example_ru").length > 0}
-          describedBy="example_ru-greska"
-        />
-        {form.exampleRu && (
-          <button type="button" className="tiho" onClick={addAccents}>
-            Dodaj akcente iz izvora
-          </button>
-        )}
-        {unresolved
-          .filter(({ word }) => parse(form.exampleRu).plain.includes(word))
-          .map(({ word, options }) => (
-            <p key={word} className="izbor">
-              <Ruski text={word} />
-              {options.length === 0 && ": nema je u izvoru, označi akcenat sam."}
-              {options.length > 0 && ": zavisi od značenja, izaberi "}
-              {options.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  className="tiho"
-                  onClick={() => {
-                    set({ exampleRu: applyOption(form.exampleRu, word, option) });
-                    setUnresolved((all) => all.filter((item) => item.word !== word));
-                  }}
+        {form.pos === "glagol" && (
+          <>
+            <div className="red">
+              <Polje id="aspect" label="Vid">
+                <select
+                  id="aspect"
+                  value={form.aspect}
+                  onChange={(e) => set({ aspect: e.target.value as WordForm["aspect"] })}
                 >
-                  <Ruski text={option} />
-                </button>
-              ))}
-            </p>
-          ))}
-      </Polje>
-      <Polje id="example_sr" label="Prevod primera">
-        <input id="example_sr" value={form.exampleSr} onChange={(e) => set({ exampleSr: e.target.value })} />
-      </Polje>
-      <Polje id="note" label="Napomena" hint="Na primer, lažni prijatelj.">
-        <input id="note" value={form.note} onChange={(e) => set({ note: e.target.value })} />
-      </Polje>
-
-      <div className="red">
-        <Polje id="lesson" label="Lekcija" issues={of("lesson_id")}>
-          {newLesson === null ? (
-            <select
-              id="lesson"
-              value={form.lessonId}
-              onChange={(e) => (e.target.value === "nova" ? setNewLesson("") : set({ lessonId: e.target.value }))}
-            >
-              <option value="">Bez lekcije</option>
-              {lessons.map((lesson) => (
-                <option key={lesson.id} value={lesson.id}>
-                  {lesson.title}
-                </option>
-              ))}
-              <option value="nova">Nova lekcija...</option>
-            </select>
-          ) : (
-            <div className="nova-lekcija">
-              <input
-                id="lesson"
-                autoFocus
-                placeholder="Naziv lekcije"
-                value={newLesson}
-                onChange={(e) => setNewLesson(e.target.value)}
-              />
-              <button type="button" className="tiho" onClick={addLesson}>
-                Dodaj lekciju
-              </button>
-              <button type="button" className="tiho" onClick={() => setNewLesson(null)}>
-                Odustani
-              </button>
+                  <option value="">Nije izabran</option>
+                  {ASPECTS.map((aspect) => (
+                    <option key={aspect}>{aspect}</option>
+                  ))}
+                </select>
+              </Polje>
+              <Polje id="aspect_partner" label="Vidski parnjak" issues={of("aspect_partner")}>
+                <AccentInput id="aspect_partner" value={form.partner} onChange={(partner) => set({ partner })} />
+              </Polje>
             </div>
+            <div className="tabele">
+              {formTable(presentTitle(form.aspect, form.accented), PRESENT)}
+              {formTable("Prošlo vreme", PAST)}
+            </div>
+            {form.forms.sg2 && form.forms.pl3 ? (
+              <p>
+                Po oblicima: {check?.conjugation ? grammar({ ...check, gender: null }) : "konjugacija još nije jasna"}
+              </p>
+            ) : (
+              <Polje
+                id="conjugation"
+                label="Konjugacija"
+                hint="Kad uneseš oblike za ti i oni, određuje se sama."
+                issues={of("conjugation")}
+              >
+                <select
+                  id="conjugation"
+                  value={form.conjugation}
+                  onChange={(e) => set({ conjugation: e.target.value as WordForm["conjugation"] })}
+                >
+                  <option value="">Izaberi</option>
+                  {CONJUGATIONS.map((conjugation) => (
+                    <option key={conjugation}>{conjugation}</option>
+                  ))}
+                </select>
+              </Polje>
+            )}
+          </>
+        )}
+
+        {form.pos === "imenica" && (
+          <>
+            <Polje id="gender" label="Rod" issues={of("gender")}>
+              <select
+                id="gender"
+                value={form.gender}
+                onChange={(e) => set({ gender: e.target.value as WordForm["gender"] })}
+              >
+                <option value="">Izaberi</option>
+                {GENDERS.map((gender) => (
+                  <option key={gender} value={gender}>
+                    {gender === "množina" ? "samo množina" : gender}
+                  </option>
+                ))}
+              </select>
+            </Polje>
+            {formTable("Oblici", NOUN)}
+          </>
+        )}
+
+        <Polje id="example_ru" label="Primer na ruskom" issues={of("example_ru")}>
+          <AccentInput
+            id="example_ru"
+            multiline
+            value={form.exampleRu}
+            onChange={(exampleRu) => set({ exampleRu })}
+            invalid={of("example_ru").length > 0}
+            describedBy="example_ru-greska"
+          />
+          {form.exampleRu && (
+            <button type="button" className="tiho" onClick={addAccents}>
+              Dodaj akcente iz izvora
+            </button>
           )}
+          {unresolved
+            .filter(({ word }) => parse(form.exampleRu).plain.includes(word))
+            .map(({ word, options }) => (
+              <p key={word} className="izbor">
+                <Ruski text={word} />
+                {options.length === 0 && ": nema je u izvoru, označi akcenat sam."}
+                {options.length > 0 && ": zavisi od značenja, izaberi "}
+                {options.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className="tiho"
+                    onClick={() => {
+                      set({ exampleRu: applyOption(form.exampleRu, word, option) });
+                      setUnresolved((all) => all.filter((item) => item.word !== word));
+                    }}
+                  >
+                    <Ruski text={option} />
+                  </button>
+                ))}
+              </p>
+            ))}
         </Polje>
-        <Polje id="learned_on" label="Datum učenja">
-          <input id="learned_on" type="date" value={form.learnedOn} onChange={(e) => set({ learnedOn: e.target.value })} />
+        <Polje id="example_sr" label="Prevod primera">
+          <input id="example_sr" value={form.exampleSr} onChange={(e) => set({ exampleSr: e.target.value })} />
         </Polje>
-        <Polje id="source" label="Odakle je reč">
-          <select id="source" value={form.source} onChange={(e) => set({ source: e.target.value as WordForm["source"] })}>
-            <option>ručno</option>
-            <option>škola</option>
-            <option>lekcija</option>
-            <option>priča</option>
-            <option>razgovor</option>
-          </select>
+        <Polje id="note" label="Napomena" hint="Na primer, lažni prijatelj.">
+          <input id="note" value={form.note} onChange={(e) => set({ note: e.target.value })} />
         </Polje>
-      </div>
 
-      {canConfirm && (
-        <label className="kvadratic">
-          <input type="checkbox" checked={form.exception} onChange={(e) => set({ exception: e.target.checked })} />
-          Akcenat je izuzetak od pravila i proverio sam ga
-        </label>
-      )}
+        <div className="red">
+          <Polje id="lesson" label="Lekcija" issues={of("lesson_id")}>
+            {newLesson === null ? (
+              <select
+                id="lesson"
+                value={form.lessonId}
+                onChange={(e) => (e.target.value === "nova" ? setNewLesson("") : set({ lessonId: e.target.value }))}
+              >
+                <option value="">Bez lekcije</option>
+                {lessons.map((lesson) => (
+                  <option key={lesson.id} value={lesson.id}>
+                    {lesson.title}
+                  </option>
+                ))}
+                <option value="nova">Nova lekcija...</option>
+              </select>
+            ) : (
+              <div className="nova-lekcija">
+                <input
+                  id="lesson"
+                  autoFocus
+                  placeholder="Naziv lekcije"
+                  value={newLesson}
+                  onChange={(e) => setNewLesson(e.target.value)}
+                />
+                <button type="button" className="tiho" onClick={addLesson}>
+                  Dodaj lekciju
+                </button>
+                <button type="button" className="tiho" onClick={() => setNewLesson(null)}>
+                  Odustani
+                </button>
+              </div>
+            )}
+          </Polje>
+          <Polje id="learned_on" label="Datum učenja">
+            <input
+              id="learned_on"
+              type="date"
+              value={form.learnedOn}
+              onChange={(e) => set({ learnedOn: e.target.value })}
+            />
+          </Polje>
+          <Polje id="source" label="Odakle je reč">
+            <select
+              id="source"
+              value={form.source}
+              onChange={(e) => set({ source: e.target.value as WordForm["source"] })}
+            >
+              <option>ručno</option>
+              <option>škola</option>
+              <option>lekcija</option>
+              <option>priča</option>
+              <option>razgovor</option>
+            </select>
+          </Polje>
+        </div>
 
-      {failure && (
-        <p className="greska" role="alert">
-          {failure.message} {failure.wordId && <Link to={`/recnik/${failure.wordId}`}>Otvori postojeću reč</Link>}
-        </p>
-      )}
-      <div className="radnje">
-        <button type="submit" className="dugme" disabled={saving}>
-          Sačuvaj reč
-        </button>
-        <button type="button" className="tiho" disabled={saving} onClick={() => save("predlog")}>
-          Sačuvaj kao predlog
-        </button>
-        <Link to={id ? `/recnik/${id}` : "/recnik"}>Odustani</Link>
-      </div>
-    </form>
+        {canConfirm && (
+          <label className="kvadratic">
+            <input type="checkbox" checked={form.exception} onChange={(e) => set({ exception: e.target.checked })} />
+            Akcenat je izuzetak od pravila i proverio sam ga
+          </label>
+        )}
+
+        {failure && (
+          <p className="greska" role="alert">
+            {failure.message} {failure.wordId && <Link to={`/recnik/${failure.wordId}`}>Otvori postojeću reč</Link>}
+          </p>
+        )}
+        <div className="radnje">
+          <button type="submit" className="dugme" disabled={saving}>
+            Sačuvaj reč
+          </button>
+          <button type="button" className="tiho" disabled={saving} onClick={() => save("predlog")}>
+            Sačuvaj kao predlog
+          </button>
+          <Link to={id ? `/recnik/${id}` : "/recnik"} className="tiho">
+            Odustani
+          </Link>
+        </div>
+      </form>
+    </>
   );
 }

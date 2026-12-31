@@ -1,3 +1,4 @@
-// Pre prvog crtanja, da tamna tema ne zatreperi.
+// Pre prvog crtanja, da tamna tema ne zatreperi. Kasnije promene vodi src/lib/tema.ts.
 const tema = localStorage.getItem("tema");
-if (tema) document.documentElement.dataset.tema = tema;
+document.documentElement.dataset.tema =
+  tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "tamna" : "svetla");

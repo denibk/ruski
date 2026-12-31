@@ -6,7 +6,7 @@ interface Props {
   turns: { seq: number; role: "ja" | "tutor"; text: string; accented?: string }[];
 }
 
-/** Razgovor kao u svesci: ko govori levo od margine, šta kaže desno. */
+/** Tutor levo, ja desno. */
 export function Replike({ turns }: Props) {
   const [word, setWord] = useState<string | null>(null);
   return (
@@ -14,7 +14,7 @@ export function Replike({ turns }: Props) {
       <ol className="replike">
         {turns.map((turn) => (
           <li key={turn.seq} className={turn.role}>
-            <span className="ko">{turn.role === "ja" ? "ja" : "tutor"}</span>
+            <span className="citac">{turn.role === "ja" ? "ja" : "tutor"}</span>
             <p>
               <KlikReci text={turn.accented ?? turn.text} onWord={setWord} />
             </p>

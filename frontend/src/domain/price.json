@@ -128,6 +128,138 @@
   ]
  },
  {
+  "id": "kisobran",
+  "title": "Зонт",
+  "title_sr": "Kišobran",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "П*е*тя ид*ё*т в шк*о*лу. На *у*лице дождь.",
+    "Petja ide u školu. Napolju je kiša."
+   ],
+   [
+    "М*а*ма говор*и*т: «П*е*тя, возьм*и* зонт!» Но он не сл*у*шает.",
+    "Mama kaže: „Petja, ponesi kišobran!“ Ali on ne sluša."
+   ],
+   [
+    "На *у*лице он в*и*дит д*е*вочку. У не*ё* больш*о*й кр*а*сный зонт.",
+    "Na ulici vidi devojčicu. Ona ima veliki crveni kišobran."
+   ],
+   [
+    "Д*е*вочка спр*а*шивает: «Где твой зонт?» П*е*тя отвеч*а*ет: «Д*о*ма. Он не л*ю*бит дождь».",
+    "Devojčica pita: „Gde je tvoj kišobran?“ Petja odgovara: „Kod kuće. On ne voli kišu.“"
+   ],
+   [
+    "Д*е*вочка сме*ё*тся: «А мой л*ю*бит. Ид*и* сюд*а*!»",
+    "Devojčica se smeje: „A moj voli. Dođi ovamo!“"
+   ],
+   [
+    "Теп*е*рь он*и* ид*у*т в шк*о*лу вм*е*сте. Од*и*н зонт, два др*у*га.",
+    "Sada idu u školu zajedno. Jedan kišobran, dva druga."
+   ]
+  ]
+ },
+ {
+  "id": "autobus",
+  "title": "Не тот авт*о*бус",
+  "title_sr": "Pogrešan autobus",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "М*а*рко сто*и*т на остан*о*вке. Он ждёт авт*о*бус н*о*мер пять.",
+    "Marko stoji na stanici. Čeka autobus broj pet."
+   ],
+   [
+    "Вот авт*о*бус. М*а*рко б*ы*стро сад*и*тся и см*о*трит в окн*о*.",
+    "Evo autobusa. Marko brzo seda i gleda kroz prozor."
+   ],
+   [
+    "Он в*и*дит р*е*ку, мост и парк. А где шк*о*ла?",
+    "Vidi reku, most i park. A gde je škola?"
+   ],
+   [
+    "М*а*рко спр*а*шивает: «Извин*и*те, *э*то н*о*мер пять?» Вод*и*тель отвеч*а*ет: «Нет, *э*то н*о*мер шесть».",
+    "Marko pita: „Izvinite, je li ovo broj pet?“ Vozač odgovara: „Ne, ovo je broj šest.“"
+   ],
+   [
+    "М*а*рко вых*о*дит. Р*я*дом парк. В п*а*рке соб*а*ки, д*е*ти и мор*о*женое.",
+    "Marko izlazi. Blizu je park. U parku su psi, deca i sladoled."
+   ],
+   [
+    "В*е*чером он говор*и*т м*а*ме: «Н*о*мер шесть — *о*чень хор*о*ший авт*о*бус».",
+    "Uveče kaže mami: „Broj šest je veoma dobar autobus.“"
+   ]
+  ]
+ },
+ {
+  "id": "poklon",
+  "title": "Под*а*рок",
+  "title_sr": "Poklon",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "У б*а*бушки сег*о*дня день рожд*е*ния. М*а*ша *и*щет под*а*рок.",
+    "Baki je danas rođendan. Maša traži poklon."
+   ],
+   [
+    "В магаз*и*не всё *о*чень д*о*рого. У М*а*ши т*о*лько сто рубл*е*й.",
+    "U prodavnici je sve veoma skupo. Maša ima samo sto rubalja."
+   ],
+   [
+    "Д*о*ма он*а* бер*ё*т бум*а*гу и рис*у*ет б*а*бушку и кот*а*.",
+    "Kod kuće uzima papir i crta baku i mačka."
+   ],
+   [
+    "Б*а*бушка открыв*а*ет под*а*рок, см*о*трит и д*о*лго молч*и*т.",
+    "Baka otvara poklon, gleda i dugo ćuti."
+   ],
+   [
+    "М*а*ша спр*а*шивает: «Теб*е* не нр*а*вится?»",
+    "Maša pita: „Ne sviđa ti se?“"
+   ],
+   [
+    "Б*а*бушка отвеч*а*ет: «*О*чень нр*а*вится. Т*о*лько почем*у* кот так*о*й крас*и*вый, а я нет?»",
+    "Baka odgovara: „Mnogo mi se sviđa. Samo, zašto je mačak tako lep, a ja nisam?“"
+   ]
+  ]
+ },
+ {
+  "id": "pas",
+  "title": "*У*мный пёс",
+  "title_sr": "Pametan pas",
+  "level": "Lako",
+  "author": "AI",
+  "text": [
+   [
+    "У Ив*а*на есть пёс. Ег*о* зов*у*т Рекс.",
+    "Ivan ima psa. Zove se Reks."
+   ],
+   [
+    "Ив*а*н говор*и*т: «Рекс, сид*е*ть!» Пёс леж*и*т.",
+    "Ivan kaže: „Reks, sedi!“ Pas leži."
+   ],
+   [
+    "Ив*а*н говор*и*т: «Рекс, леж*а*ть!» Пёс ид*ё*т на к*у*хню.",
+    "Ivan kaže: „Reks, lezi!“ Pas ide u kuhinju."
+   ],
+   [
+    "Сос*е*д сме*ё*тся: «Твой пёс не поним*а*ет по-р*у*сски».",
+    "Komšija se smeje: „Tvoj pas ne razume ruski.“"
+   ],
+   [
+    "Ив*а*н *о*чень т*и*хо говор*и*т: «Колбас*а*». Пёс б*ы*стро сад*и*тся и да*ё*т л*а*пу.",
+    "Ivan veoma tiho kaže: „Kobasica.“ Pas brzo seda i daje šapu."
+   ],
+   [
+    "«Он всё поним*а*ет, — говор*и*т Ив*а*н. — Он ждёт хор*о*шее сл*о*во».",
+    "„Sve on razume“, kaže Ivan. „Čeka dobru reč.“"
+   ]
+  ]
+ },
+ {
   "id": "stolica",
   "title": "Стол и стул",
   "title_sr": "Sto i stolica",
@@ -281,6 +413,249 @@
    [
     "Стар*и*к сказ*а*л: «Я не съем, друг*и*е съед*я*т, мне спас*и*бо ск*а*жут».",
     "Starac je rekao: „Neću ja, poješće drugi, i meni će reći hvala.“"
+   ]
+  ]
+ },
+ {
+  "id": "pismo",
+  "title": "Письм*о*",
+  "title_sr": "Pismo",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "Д*е*душка получ*и*л письм*о*. Он давн*о* не получ*а*л п*и*сем.",
+    "Deda je dobio pismo. Odavno nije dobijao pisma."
+   ],
+   [
+    "В письм*е* т*о*лько две фр*а*зы: «Ск*о*ро при*е*ду. Жди мен*я*». *И*мени нет.",
+    "U pismu su samo dve rečenice: „Uskoro dolazim. Čekaj me.“ Imena nema."
+   ],
+   [
+    "Д*е*душка д*у*мает: м*о*жет быть, *э*то брат? *И*ли ст*а*рый друг?",
+    "Deda misli: možda je to brat? Ili stari prijatelj?"
+   ],
+   [
+    "Он покуп*а*ет торт и к*а*ждый день см*о*трит в окн*о*.",
+    "Kupuje tortu i svaki dan gleda kroz prozor."
+   ],
+   [
+    "В субб*о*ту он сл*ы*шит звон*о*к и открыв*а*ет дверь. Там сто*и*т внук с больш*о*й с*у*мкой.",
+    "U subotu čuje zvono i otvara vrata. Tu stoji unuk sa velikom torbom."
+   ],
+   [
+    "«Ты получ*и*л мо*ё* письм*о*? Ой, я заб*ы*л напис*а*ть *и*мя!»",
+    "„Jesi li dobio moje pismo? Joj, zaboravio sam da napišem ime!“"
+   ],
+   [
+    "Д*е*душка сме*ё*тся: «Хорош*о*, что заб*ы*л. Я ждал всех, а при*е*хал с*а*мый л*у*чший».",
+    "Deda se smeje: „Dobro je što si zaboravio. Čekao sam sve, a došao je najbolji.“"
+   ]
+  ]
+ },
+ {
+  "id": "fotografija",
+  "title": "Ст*а*рая фотогр*а*фия",
+  "title_sr": "Stara fotografija",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "*А*нна нашл*а* ст*а*рую фотогр*а*фию. На фотогр*а*фии молод*а*я ж*е*нщина на велосип*е*де.",
+    "Ana je našla staru fotografiju. Na fotografiji je mlada žena na biciklu."
+   ],
+   [
+    "«Кто *э*то?» — спрос*и*ла *А*нна. Б*а*бушка взял*а* очк*и* и д*о*лго смотр*е*ла.",
+    "„Ko je ovo?“, pitala je Ana. Baka je uzela naočare i dugo gledala."
+   ],
+   [
+    "«*Э*то я, — сказ*а*ла он*а*. — Здесь мне дв*а*дцать лет».",
+    "„To sam ja“, rekla je. „Ovde mi je dvadeset godina.“"
+   ],
+   [
+    "«Ты ум*е*ла *е*здить на велосип*е*де?» — «Я *е*здила быстр*е*е всех!»",
+    "„Umela si da voziš bicikl?“ „Vozila sam brže od svih!“"
+   ],
+   [
+    "В воскрес*е*нье он*и* вз*я*ли два велосип*е*да и по*е*хали в парк.",
+    "U nedelju su uzele dva bicikla i otišle u park."
+   ],
+   [
+    "Б*а*бушка *е*хала б*ы*стро. «Подожд*и* мен*я*!» — крич*а*ла *А*нна.",
+    "Baka je vozila brzo. „Čekaj me!“, vikala je Ana."
+   ]
+  ]
+ },
+ {
+  "id": "violina",
+  "title": "Скр*и*пка",
+  "title_sr": "Violina",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "М*и*тя *у*чится игр*а*ть на скр*и*пке. Он игр*а*ет к*а*ждый в*е*чер и *о*чень пл*о*хо.",
+    "Mitja uči da svira violinu. Svira svako veče i veoma loše."
+   ],
+   [
+    "Одн*а*жды прих*о*дит сос*е*д. М*и*тя д*у*мает: «Сейч*а*с он б*у*дет крич*а*ть».",
+    "Jednog dana dolazi komšija. Mitja misli: „Sad će da viče.“"
+   ],
+   [
+    "Но сос*е*д говор*и*т: «М*о*жно посл*у*шать? Р*а*ньше я т*о*же игр*а*л».",
+    "Ali komšija kaže: „Mogu li da slušam? I ja sam nekada svirao.“"
+   ],
+   [
+    "Теп*е*рь сос*е*д прих*о*дит к*а*ждый в*е*чер. Он пьёт чай, сл*у*шает и молч*и*т.",
+    "Sada komšija dolazi svako veče. Pije čaj, sluša i ćuti."
+   ],
+   [
+    "Ч*е*рез год М*и*тя игр*а*ет хорош*о*. Он спр*а*шивает: «Почем*у* вы приход*и*ли, когд*а* я игр*а*л так пл*о*хо?»",
+    "Posle godinu dana Mitja svira dobro. Pita: „Zašto ste dolazili kad sam svirao tako loše?“"
+   ],
+   [
+    "Сос*е*д улыб*а*ется: «Д*о*ма я т*о*же всё сл*ы*шал. Но здесь был чай».",
+    "Komšija se smeši: „I kod kuće sam sve čuo. Ali ovde je bilo čaja.“"
+   ]
+  ]
+ },
+ {
+  "id": "zvono",
+  "title": "К*о*локол",
+  "title_sr": "Zvono",
+  "level": "Malo teže",
+  "author": "AI",
+  "text": [
+   [
+    "М*а*рко жив*ё*т в монастыр*е* три дня. К*а*ждое *у*тро ег*о* б*у*дит к*о*локол.",
+    "Marko je u manastiru tri dana. Svako jutro ga budi zvono."
+   ],
+   [
+    "На *у*лице ещ*ё* темн*о*. М*а*рко *о*чень х*о*чет спать.",
+    "Napolju je još mrak. Marku se mnogo spava."
+   ],
+   [
+    "Днём он спр*а*шивает мон*а*ха: «*О*тче, вам не тяжел*о* встав*а*ть так р*а*но?»",
+    "Preko dana pita monaha: „Oče, zar vam nije teško da ustajete tako rano?“"
+   ],
+   [
+    "Мон*а*х отвеч*а*ет: «Снач*а*ла б*ы*ло тяжел*о*. Я д*у*мал, что к*о*локол мен*я* б*у*дит».",
+    "Monah odgovara: „U početku je bilo teško. Mislio sam da me zvono budi.“"
+   ],
+   [
+    "«А теп*е*рь?» — спр*а*шивает М*а*рко. «А теп*е*рь я зн*а*ю, что он мен*я* зов*ё*т».",
+    "„A sada?“, pita Marko. „A sada znam da me zove.“"
+   ],
+   [
+    "*У*тром М*а*рко встал сам. В монастыр*е* б*ы*ло т*и*хо. Он сто*я*л и ждал к*о*локол.",
+    "Ujutru je Marko ustao sam. U manastiru je bilo tiho. Stajao je i čekao zvono."
+   ]
+  ]
+ },
+ {
+  "id": "nocni-voz",
+  "title": "Ночн*о*й п*о*езд",
+  "title_sr": "Noćni voz",
+  "level": "Teže",
+  "author": "AI",
+  "text": [
+   [
+    "Л*е*на *е*дет ночн*ы*м п*о*ездом в Петерб*у*рг. Он*а* п*е*рвый раз *е*дет одн*а* и немн*о*го бо*и*тся.",
+    "Lena putuje noćnim vozom u Petersburg. Prvi put putuje sama i malo se plaši."
+   ],
+   [
+    "Р*я*дом сид*и*т пожил*а*я ж*е*нщина. Он*а* дост*а*ла из с*у*мки хлеб, сыр и огурц*ы*.",
+    "Pored nje sedi starija žena. Izvadila je iz torbe hleb, sir i krastavce."
+   ],
+   [
+    "«Угощ*а*йся, — сказ*а*ла он*а*. — В п*о*езде нельз*я* есть одн*о*й».",
+    "„Posluži se“, rekla je. „U vozu ne valja jesti sam.“"
+   ],
+   [
+    "Он*и* *е*ли, п*и*ли чай и д*о*лго разгов*а*ривали. Ж*е*нщина рассказ*а*ла, что тр*и*дцать лет раб*о*тала на жел*е*зной дор*о*ге.",
+    "Jele su, pile čaj i dugo razgovarale. Žena je ispričala da je trideset godina radila na železnici."
+   ],
+   [
+    "«Зн*а*чит, вы ничег*о* не бо*и*тесь?» — спрос*и*ла Л*е*на. «Поезд*о*в не бо*ю*сь, — отв*е*тила ж*е*нщина. — Бо*ю*сь т*о*лько опозд*а*ть».",
+    "„Znači, ničega se ne plašite?“, pitala je Lena. „Vozova se ne plašim“, odgovorila je žena. „Plašim se samo da ne zakasnim.“"
+   ],
+   [
+    "*У*тром Л*е*на просн*у*лась. За окн*о*м был г*о*род, а ж*е*нщина уж*е* в*ы*шла.",
+    "Ujutru se Lena probudila. Kroz prozor se video grad, a žena je već izašla."
+   ],
+   [
+    "На стол*е* леж*а*л огур*е*ц и зап*и*ска: «*Э*то на обр*а*тную дор*о*гу».",
+    "Na stolu su bili krastavac i ceduljica: „Ovo je za povratak.“"
+   ]
+  ]
+ },
+ {
+  "id": "mrav",
+  "title": "Мурав*е*й и гол*у*бка",
+  "title_sr": "Mrav i golubica",
+  "level": "Teže",
+  "author": "Lav Tolstoj",
+  "text": [
+   [
+    "Мурав*е*й спуст*и*лся к ручь*ю*: захот*е*л нап*и*ться.",
+    "Mrav se spustio do potoka: hteo je da se napije vode."
+   ],
+   [
+    "Волн*а* захлестн*у*ла ег*о* и чуть не потоп*и*ла.",
+    "Talas ga je zapljusnuo i zamalo ga nije potopio."
+   ],
+   [
+    "Гол*у*бка несл*а* в*е*тку; он*а* ув*и*дела — мурав*е*й т*о*нет, и бр*о*сила ем*у* в*е*тку в руч*е*й.",
+    "Golubica je nosila grančicu; videla je da se mrav davi i bacila mu grančicu u potok."
+   ],
+   [
+    "Мурав*е*й сел на в*е*тку и сп*а*сся.",
+    "Mrav je seo na grančicu i spasao se."
+   ],
+   [
+    "Пот*о*м ох*о*тник расст*а*вил сеть на гол*у*бку и хот*е*л захл*о*пнуть.",
+    "Posle je lovac razapeo mrežu za golubicu i hteo da je zatvori."
+   ],
+   [
+    "Мурав*е*й подп*о*лз к ох*о*тнику и укус*и*л ег*о* за н*о*гу; ох*о*тник *о*хнул и урон*и*л сеть.",
+    "Mrav je dopuzao do lovca i ujeo ga za nogu; lovac je jauknuo i ispustio mrežu."
+   ],
+   [
+    "Гол*у*бка вспорхн*у*ла и улет*е*ла.",
+    "Golubica je prhnula i odletela."
+   ]
+  ]
+ },
+ {
+  "id": "lav",
+  "title": "Лев и мышь",
+  "title_sr": "Lav i miš",
+  "level": "Teže",
+  "author": "Lav Tolstoj",
+  "text": [
+   [
+    "Лев спал. Мышь пробеж*а*ла ем*у* по т*е*лу. Он просн*у*лся и пойм*а*л е*ё*.",
+    "Lav je spavao. Miš mu je pretrčao preko tela. Lav se probudio i uhvatio ga."
+   ],
+   [
+    "Мышь ст*а*ла прос*и*ть, чт*о*бы он пуст*и*л е*ё*; он*а* сказ*а*ла: «*Е*сли ты мен*я* п*у*стишь, и я теб*е* добр*о* сд*е*лаю».",
+    "Miš je počeo da moli da ga pusti; rekao je: „Ako me pustiš, i ja ću tebi učiniti dobro.“"
+   ],
+   [
+    "Лев засме*я*лся, что мышь обещ*а*ет ем*у* добр*о* сд*е*лать, и пуст*и*л е*ё*.",
+    "Lav se nasmejao što mu miš obećava da će mu učiniti dobro, i pustio ga je."
+   ],
+   [
+    "Пот*о*м ох*о*тники пойм*а*ли льва и привяз*а*ли вер*ё*вкой к д*е*реву.",
+    "Posle su lovci uhvatili lava i vezali ga konopcem za drvo."
+   ],
+   [
+    "Мышь услых*а*ла льв*и*ный рёв, прибеж*а*ла, перегр*ы*зла вер*ё*вку и сказ*а*ла:",
+    "Miš je čuo lavlju riku, dotrčao, pregrizao konopac i rekao:"
+   ],
+   [
+    "«П*о*мнишь, ты сме*я*лся, не д*у*мал, чт*о*бы я могл*а* теб*е* добр*о* сд*е*лать, а теп*е*рь в*и*дишь, — быв*а*ет и от м*ы*ши добр*о*».",
+    "„Sećaš li se, smejao si se, nisi mislio da bih ja mogao tebi da učinim dobro, a sad vidiš: i od miša bude dobra.“"
    ]
   ]
  }

@@ -15,6 +15,8 @@ import type {
   WordInput,
   WordSummary,
 } from "../api/types.ts";
+import type { Pair } from "../domain/gradivo.ts";
+import { izaberi, jednaRec, pomenute, znacenja } from "../domain/pominjanje.ts";
 import { checkWord, countVowels, detectConjugation, fold, foldSerbian, stripMarks, tokens } from "../domain/provera.ts";
 import { grammar, slotsFor } from "../lib/words.ts";
 import type { Baza } from "./baza.ts";
@@ -26,6 +28,8 @@ export interface WordRow extends WordInput {
   conjugation_special: boolean;
   accent_status: Word["accent_status"];
   created_at: string;
+  /** Lekcija, priča ili razgovor iz kog je reč sama ušla. */
+  poreklo?: string;
 }
 
 const OWN_POS = ["glagol", "imenica", "pridev"];
@@ -75,7 +79,9 @@ function normalized(input: Partial<WordInput> & Pick<WordInput, "accented" | "po
     aspect_partner: verb ? word.aspect_partner : null,
     gender: noun ? word.gender : null,
     forms: Object.fromEntries(
-      slots.filter((slot) => word.forms[slot]?.length && !missing.includes(slot)).map((slot) => [slot, word.forms[slot]!]),
+      slots
+        .filter((slot) => word.forms[slot]?.length && !missing.includes(slot))
+        .map((slot) => [slot, word.forms[slot]!]),
     ),
     missing_forms: missing,
   };
@@ -120,7 +126,11 @@ export class Recnik {
 
   private async compare(word: WordInput): Promise<Pick<Check, "accent_status" | "differences">> {
     const result = (differences: Difference[], unknown: boolean) => ({
-      accent_status: differences.length ? ("razlikuje se" as const) : unknown ? ("nije proveren" as const) : ("proveren" as const),
+      accent_status: differences.length
+        ? ("razlikuje se" as const)
+        : unknown
+          ? ("nije proveren" as const)
+          : ("proveren" as const),
       differences,
     });
     const words = tokens(word.accented);
@@ -177,7 +187,12 @@ export class Recnik {
     const word = normalized(input as WordInput);
     const issues = checkWord(word);
     if (word.lesson_id !== null && !(await this.baza.get("lekcije", word.lesson_id)))
-      issues.push({ field: "lesson_id", code: "lekcija", message: "Izabrana lekcija više ne postoji.", can_confirm: false });
+      issues.push({
+        field: "lesson_id",
+        code: "lekcija",
+        message: "Izabrana lekcija više ne postoji.",
+        can_confirm: false,
+      });
     if (issues.length) throw new ApiError("Reč nije sačuvana. Ispravi označena polja.", issues);
 
     const rows = await this.rows();
@@ -186,16 +201,68 @@ export class Recnik {
     // Bez interneta se reč ipak čuva, samo ostaje neproverena.
     const { accent_status } = await this.compare(word).catch(() => ({ accent_status: "nije proveren" as const }));
     const detected = detectConjugation(word.forms);
+    const old = rows.find((item) => item.id === id);
     const row = {
       ...word,
       ...(id === undefined ? {} : { id }),
       conjugation: detected?.conjugation ?? word.conjugation,
       conjugation_special: detected?.special ?? false,
       accent_status,
-      created_at: rows.find((old) => old.id === id)?.created_at ?? new Date().toISOString(),
+      created_at: old?.created_at ?? new Date().toISOString(),
+      ...(old?.poreklo ? { poreklo: old.poreklo } : {}),
     };
     return { id: await this.baza.put("reci", row) };
   }
+
+  /** Reč iz izvora, sa mojim prevodom ako postoji. Kad nešto fali, ulazi kao predlog. */
+  private fromSource(
+    { translation_en, ...suggestion }: Omit<Suggestion, "conjugation_special">,
+    sr?: string,
+  ): WordInput {
+    const word = normalized({
+      ...suggestion,
+      pos: suggestion.pos ?? "izraz",
+      translations: sr ? [sr] : znacenja(translation_en),
+    });
+    return checkWord(word).length ? { ...word, status: "predlog" } : word;
+  }
+
+  /** Dodaje kliknutu reč. */
+  add = (suggestion: Omit<Suggestion, "conjugation_special">, source: Word["source"], sr?: string) =>
+    this.save({ ...this.fromSource(suggestion, sr), source });
+
+  /** Dodaje sve reči iz teksta kojih još nema. Bez interneta ne dodaje ništa, da se kasnije pokuša ponovo. */
+  async pokupi(pairs: Pair[], texts: string[], source: Word["source"], poreklo: string, skip: string[]): Promise<void> {
+    const find = async (form: string) => {
+      const lemmas = [...new Set((await this.izvor.form(form))?.lemmas ?? [])];
+      return izaberi(form, (await Promise.all(lemmas.map(this.suggest))).flat());
+    };
+    const listed = pairs.map(async ([ru, sr]) => {
+      const found = jednaRec(ru) ? await find(ru.toLowerCase()) : null;
+      // Prevod važi za oblik iz spiska, pa ide uz reč samo kad je to baš ona.
+      if (found && fold(found.accented) === fold(ru)) return this.fromSource(found, sr);
+      return normalized({ accented: ru, pos: "izraz", translations: [sr] });
+    });
+    const mentioned = pomenute(texts.join("\n")).map(async (form) => {
+      const found = await find(form);
+      return found && znacenja(found.translation_en).length ? this.fromSource(found) : null;
+    });
+    const words = (await Promise.all([...listed, ...mentioned])).filter((word) => word !== null);
+
+    const known = new Set([
+      ...(await this.rows()).map((row) => row.accented.toLowerCase()),
+      ...skip.map((text) => text.toLowerCase()),
+    ]);
+    for (const word of words) {
+      const key = word.accented.toLowerCase();
+      if (known.has(key) || checkWord(word).length) continue;
+      known.add(key);
+      const { id } = await this.save({ ...word, source });
+      await this.baza.put("reci", { ...(await this.baza.get<WordRow>("reci", id))!, poreklo });
+    }
+  }
+
+  odakle = async (poreklo: string): Promise<WordRow[]> => (await this.rows()).filter((row) => row.poreklo === poreklo);
 
   async word(id: number): Promise<Word> {
     const row = await this.baza.get<WordRow>("reci", id);
@@ -265,14 +332,16 @@ export class Recnik {
       }));
     const lemmas = (await this.izvor.form(form))?.lemmas ?? [];
     const sorted = lemmas.toSorted((a, b) => Number(b === norm) - Number(a === norm)).slice(0, 4);
-    return (await Promise.all(sorted.map(this.suggest))).flat().map(({ translation_en, conjugation_special, ...suggestion }) => ({
-      accented: suggestion.accented,
-      word_id: null,
-      translations: [],
-      translation_en,
-      grammar: describe(suggestion.pos, { ...suggestion, conjugation_special }),
-      suggestion: { ...suggestion, pos: suggestion.pos ?? "izraz" },
-    }));
+    return (await Promise.all(sorted.map(this.suggest)))
+      .flat()
+      .map(({ translation_en, conjugation_special, ...suggestion }) => ({
+        accented: suggestion.accented,
+        word_id: null,
+        translations: [],
+        translation_en,
+        grammar: describe(suggestion.pos, { ...suggestion, conjugation_special }),
+        suggestion: { ...suggestion, pos: suggestion.pos ?? "izraz" },
+      }));
   }
 
   /** Tabela za Excel. */

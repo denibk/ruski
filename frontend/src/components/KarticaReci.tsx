@@ -25,15 +25,7 @@ export function KarticaReci({ word, source, sr, onClose }: Props) {
 
   const add = async (item: Lookup) => {
     try {
-      // Uvek kao predlog, dok ga sam ne potvrdim u rečniku.
-      await api.save({
-        ...item.suggestion,
-        pos: item.suggestion?.pos ?? "izraz",
-        status: "predlog",
-        source,
-        translations: sr ? [sr] : [],
-        note: item.translation_en ? `Engleski: ${item.translation_en}`.slice(0, 900) : null,
-      });
+      await api.add({ ...item.suggestion!, translation_en: item.translation_en }, source, sr);
       setAdded((all) => [...all, item.accented]);
     } catch (e) {
       setFailure((e as Error).message);
@@ -60,7 +52,7 @@ export function KarticaReci({ word, source, sr, onClose }: Props) {
             {item.word_id ? (
               <p className="sporedno">Već je u rečniku.</p>
             ) : added.includes(item.accented) ? (
-              <p className="sporedno">{sr ? "Dodato kao predlog. Potvrdi ga u rečniku." : "Dodato kao predlog. Prevod upiši u rečniku."}</p>
+              <p className="sporedno">Dodato u rečnik.</p>
             ) : (
               <button type="button" className="dugme" onClick={() => add(item)}>
                 Dodaj u rečnik
@@ -74,7 +66,7 @@ export function KarticaReci({ word, source, sr, onClose }: Props) {
           </p>
         )}
         {(error ?? failure) && <p className="greska">{error ?? failure}</p>}
-        <button type="button" className="tiho" onClick={() => dialog.current?.close()}>
+        <button type="button" className="dugme drugo" onClick={() => dialog.current?.close()}>
           Zatvori
         </button>
       </div>

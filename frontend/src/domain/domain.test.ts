@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Forms } from "../api/types.ts";
 import { Izvor } from "../podaci/izvor.ts";
+import { imaKorice } from "../components/Korice.tsx";
 import { LESSONS, STORIES } from "./gradivo.ts";
+import { LINIJE } from "./linije.ts";
 import { instruction, type KnownWord, makePlan } from "./plan.ts";
 import { countVowels, detectConjugation, fold, tokens, validateText, validateWord } from "./provera.ts";
 import { SITUATIONS } from "./situacije.ts";
@@ -122,16 +124,18 @@ describe("trošak", () => {
 describe("lekcije i priče", () => {
   const izvor = new Izvor(async (name) => readFileSync(new URL(`../../public/izvor/${name}`, import.meta.url), "utf8"));
   // Imena i nekoliko reči kojih izvor nema. Pregledane su ručno.
-  const REVIEWED = new Set(["ив*а*н", "с*е*рбии", "*а*нна", "*а*нне", "б*а*рсик", "м*а*ша", "с*а*ша", "одн*у*", "нег*о*", "зач*е*м", "удивл*ё*нно", "м*я*у"]);
+  const REVIEWED = new Set(["ив*а*н", "с*е*рбии", "*а*нна", "*а*нне", "б*а*рсик", "м*а*ша", "с*а*ша", "одн*у*", "нег*о*", "зач*е*м", "удивл*ё*нно", "м*я*у",
+    "н*а*ша", "*а*нну", "п*е*тя", "м*а*ши", "ив*а*на", "м*и*тя", "воскр*е*се", "не*ё*", "одн*а*", "одн*о*й"]);
 
   const lessonTexts = LESSONS.flatMap(({ text, words, examples, quiz }) => [
     ...text, ...words.map(([ru]) => ru), ...examples.map(([ru]) => ru), ...quiz.flatMap((q) => [q.question, q.options[0]!]),
   ]); // prettier-ignore
+  const stations = SITUATIONS.map(({ station }) => station);
   const storyTexts = STORIES.flatMap(({ title, text }) => [title, ...text.map(([ru]) => ru)]);
 
   it("svaka ruska reč ima akcenat koji postoji u izvoru", async () => {
     const wrong: string[] = [];
-    for (const word of new Set([...lessonTexts, ...storyTexts].flatMap(tokens).map((word) => word.toLowerCase()))) {
+    for (const word of new Set([...stations, ...lessonTexts, ...storyTexts].flatMap(tokens).map((word) => word.toLowerCase()))) {
       if (countVowels(word) <= 1 ? word.includes("*") : validateWord(word).length > 0) wrong.push(word);
       else if (countVowels(word) > 1 && !REVIEWED.has(word) && !(await izvor.form(word))?.options.includes(word)) wrong.push(word);
     }
@@ -144,6 +148,12 @@ describe("lekcije i priče", () => {
       for (const { options, question } of lesson.quiz) expect(new Set(options).size, question).toBe(3);
     }
     expect(new Set(STORIES.map(({ id }) => id)).size).toBe(STORIES.length);
+  });
+
+  it("svaka priča ima korice, a svaka linija boju", () => {
+    expect(STORIES.filter(({ id }) => !imaKorice(id))).toEqual([]);
+    const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+    for (const { klasa } of LINIJE) expect(css).toContain(`.${klasa} { --l:`);
   });
 
   it("tutor dobija reči iz završene lekcije i ceo tekst priče", () => {

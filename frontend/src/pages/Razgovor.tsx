@@ -1,5 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Navigate } from "react-router";
+import { Ikona } from "../components/Ikona.tsx";
+import { useTraka } from "../components/Zaglavlje.tsx";
 import { Replike } from "../components/Replike.tsx";
 import { clock, euros } from "../lib/words.ts";
 import { COMMANDS, type Phase, WARNING_SECONDS } from "../voice/conversation.ts";
@@ -41,7 +43,9 @@ export function Razgovor() {
   const [asking, setAsking] = useState(false);
   const [question, setQuestion] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
+  const ekran = useRef<HTMLDivElement>(null);
   useBudanEkran();
+  useTraka(ekran);
 
   useEffect(() => {
     // Zagrade su bitne: noviji browseri ovde vraćaju Promise.
@@ -62,11 +66,17 @@ export function Razgovor() {
   };
 
   return (
-    <div className="razgovor">
+    <div ref={ekran} className="razgovor">
       <header>
         <div>
           <h1>{state.title}</h1>
-          <p className={`stanje ${state.phase}`} role="status">
+          <p className={`stanje ${state.muted && state.phase === "slušam" ? "utisan" : state.phase}`} role="status">
+            <span className="talas" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
             {stanje}
           </p>
         </div>
@@ -77,11 +87,7 @@ export function Razgovor() {
       </header>
 
       <div className="tok">
-        {hidden ? (
-          <p className="prazno">Tekst je sakriven. Samo slušaj.</p>
-        ) : (
-          <Replike turns={state.turns} />
-        )}
+        {hidden ? <p className="prazno">Tekst je sakriven. Samo slušaj.</p> : <Replike turns={state.turns} />}
         <div ref={bottom} />
       </div>
 
@@ -130,13 +136,16 @@ export function Razgovor() {
           </div>
         )}
         <div className="glavne">
-          <button type="button" className="tiho" onClick={() => conversation.toggleMute()} aria-pressed={state.muted}>
+          <button type="button" onClick={() => conversation.toggleMute()} aria-pressed={state.muted}>
+            <Ikona ime={state.muted ? "utisan" : "mikrofon"} />
             {state.muted ? "Uključi mikrofon" : "Isključi mikrofon"}
           </button>
-          <button type="button" className="tiho" onClick={() => setHidden(!hidden)}>
+          <button type="button" onClick={() => setHidden(!hidden)}>
+            <Ikona ime="tekst" />
             {hidden ? "Prikaži tekst" : "Sakrij tekst"}
           </button>
-          <button type="button" className="dugme zavrsi" onClick={() => conversation.end()}>
+          <button type="button" className="zavrsi" onClick={() => conversation.end()}>
+            <Ikona ime="iks" />
             Završi
           </button>
         </div>

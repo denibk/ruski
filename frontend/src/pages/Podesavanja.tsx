@@ -1,7 +1,9 @@
 import { type ChangeEvent, type FormEvent, useState } from "react";
 import { api } from "../api/client.ts";
 import type { Settings } from "../api/types.ts";
+import { Zaglavlje } from "../components/Zaglavlje.tsx";
 import { shareFile } from "../lib/shareFile.ts";
+import { izabranaTema, izaberiTemu, type Tema } from "../lib/tema.ts";
 import { useLoad } from "../lib/useLoad.ts";
 import { formatDate } from "../lib/words.ts";
 
@@ -15,24 +17,63 @@ export function Podesavanja() {
   const [version, setVersion] = useState(0);
   const { data, error } = useLoad(`podesavanja ${version}`, api.settings);
   const reload = () => setVersion((n) => n + 1);
-  if (error) return <p className="greska" role="alert">{error}</p>;
+  if (error)
+    return (
+      <p className="greska" role="alert">
+        {error}
+      </p>
+    );
   return (
     data && (
-      <div className="detalj">
-        <h1>Podešavanja</h1>
-        <Kljuc saved={data.has_key} reload={reload} />
-        <Limiti initial={data} />
-        <Kopija last={data.last_backup} reload={reload} />
-        <section className="napomena">
-          <h2>Privatnost</h2>
-          <p>
-            Reči, razgovori i ključ stoje samo u ovom telefonu. Tvoj glas ide pravo Google-u. Na besplatnom Gemini nivou
-            Google može da koristi razgovore za poboljšanje svojih proizvoda, a mogu da ih pregledaju i ljudi. Ne govori
-            lozinke, brojeve dokumenata i slične podatke.
-          </p>
-        </section>
-      </div>
+      <>
+        <Zaglavlje nazad="/">
+          <h1>Podešavanja</h1>
+        </Zaglavlje>
+        <div className="strana podesavanja">
+          <Kljuc saved={data.has_key} reload={reload} />
+          <Limiti initial={data} />
+          <Kopija last={data.last_backup} reload={reload} />
+          <Izgled />
+          <section className="napomena">
+            <h2>Privatnost</h2>
+            <p>
+              Reči, razgovori i ključ stoje samo u ovom telefonu. Tvoj glas ide pravo Google-u. Na besplatnom Gemini
+              nivou Google može da koristi razgovore za poboljšanje svojih proizvoda, a mogu da ih pregledaju i ljudi.
+              Ne govori lozinke, brojeve dokumenata i slične podatke.
+            </p>
+          </section>
+        </div>
+      </>
     )
+  );
+}
+
+const TEME: [Tema, string][] = [
+  ["telefon", "Kao telefon"],
+  ["svetla", "Svetla"],
+  ["tamna", "Tamna"],
+];
+
+function Izgled() {
+  const [tema, setTema] = useState(izabranaTema);
+  return (
+    <fieldset className="izgled">
+      <legend>Tema</legend>
+      {TEME.map(([value, label]) => (
+        <label key={value}>
+          <input
+            type="radio"
+            name="tema"
+            checked={tema === value}
+            onChange={() => {
+              izaberiTemu(value);
+              setTema(value);
+            }}
+          />
+          {label}
+        </label>
+      ))}
+    </fieldset>
   );
 }
 
@@ -186,8 +227,8 @@ function Kopija({ last, reload }: { last: string | null; reload: () => void }) {
     <section className="forma">
       <h2>Rezervna kopija</h2>
       <p>
-        Ako obrišeš aplikaciju ili promeniš telefon, reči i razgovori nestaju. Zato povremeno sačuvaj kopiju. Ključ nije u
-        njoj.
+        Ako obrišeš aplikaciju ili promeniš telefon, reči i razgovori nestaju. Zato povremeno sačuvaj kopiju. Ključ nije
+        u njoj.
       </p>
       <p className="sporedno">{last ? `Poslednja kopija: ${formatDate(last)}` : "Još nemaš nijednu kopiju."}</p>
       <div className="radnje">

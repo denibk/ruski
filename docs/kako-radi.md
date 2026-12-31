@@ -44,6 +44,15 @@ OpenRussian podaci se ne mešaju sa tvojim rečnikom. Aplikacija poredi tvoj zap
 
 Izvor ima 561.000 oblika, previše da se preuzme odjednom. `alati/napravi_izvor.py` ih zato poređa po azbuci i podeli u 840 malih fajlova. `indeks.json` pamti kojom rečju svaki počinje, pa telefon za jednu reč preuzme samo jedan komad od oko 5 KB i zapamti ga.
 
+### Reči same ulaze u rečnik
+
+Kad završiš lekciju, priču ili razgovor, reči iz njih same uđu u rečnik (`skupljac.ts`). Ulazi osnovna reč (`читаешь` postaje `чит*а*ть`), sa oblicima i engleskim prevodom iz izvora. Reči sa spiska u lekciji imaju srpski prevod.
+
+- Preskaču se zamenice, predlozi i slične sitne reči, lična imena, i oblici za koje se ne zna koja su reč. Pravila su u `src/domain/pominjanje.ts`.
+- Reč koju već imaš se ne menja, a reč koju obrišeš se ne vraća.
+- Šta treba pokupiti prvo se zapiše. Bez interneta čeka sledeće pokretanje.
+- Kad reči nešto fali, na primer rod, ulazi kao predlog. Tutor koristi samo potvrđene, i to prvo one koje si sam upisao.
+
 ### Pretraga
 
 Poredi se pojednostavljen tekst: ruski malim slovima i sa ё kao е, srpski bez kvačica. Tako "еще" nalazi `ещ*ё*`, "sta" nalazi "šta", a "смотришь" nalazi `смотр*е*ть`.
@@ -90,6 +99,14 @@ Pri svakoj replici model ponovo čita ceo razgovor koji pamti, i to se naplaćuj
 Token zato zaključava model i podešavanja, ali ne i uputstvo. Google bi inače prekinuo vezu kad stigne zapisnik.
 
 Trošak se računa iz tokena koje Gemini prijavi, puta cene iz `src/model.json`. Kurs evra je u istom fajlu i upisan je ručno.
+
+## Izgled
+
+Aplikacija liči na moskovski metro i pravi se samo za telefon. Svaka tema je linija sa brojem i bojom (`frontend/src/domain/linije.ts`), a svaka lekcija je stanica. Rusko ime stanice je polje `station` u `situacije.json`. Boja uvek kaže na kojoj si liniji, a sve ostalo je tamnoplavo ili belo. Nova tema traži novu klasu `.l5` u `styles.css`.
+
+Traka iza sata u telefonu uzima boju table sa vrha ekrana (`useTraka` u `Zaglavlje.tsx`). Razgovor je uvek taman. Tema se bira u podešavanjima.
+
+Korice priča su crteži u kodu, u `frontend/src/components/Korice.tsx`, bez slika sa strane. Nova priča mora da dobije svoj crtež, inače test pada.
 
 ## Lekcije i priče
 
