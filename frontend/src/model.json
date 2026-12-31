@@ -1,0 +1,18 @@
+{
+  "model": "gemini-live-1",
+  "glas": "Kore",
+  "pamti_do_tokena": 3000,
+  "skrati_na_tokena": 1800,
+  "cene_izvor": "https://ai.google.dev/gemini-api/docs/pricing, 31. 12. 2026, USD po milion tokena. Kurs je upisan ručno.",
+  "eur_za_usd": 0.88,
+  "cene": {
+    "gemini-live-1": {
+      "input_text": 0.75,
+      "input_audio": 3,
+      "output_text": 4.5,
+      "output_audio": 12,
+      "cached_text": 0.0375,
+      "cached_audio": 0.15
+    }
+  }
+}

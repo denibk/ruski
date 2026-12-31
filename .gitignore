@@ -1,0 +1,18 @@
+# Ključ i lične stvari ostaju na računaru.
+.env
+.env.*
+.claude/
+beleske/
+prompt-ruski-aplikacija.md
+docs/plan.md
+ruski-kopija-*.json
+
+# Stara verzija sa serverom, zamenjena aplikacijom koja cela radi u telefonu.
+backend/
+
+alati/preuzeto/
+node_modules/
+dist/
+__pycache__/
+.ruff_cache/
+.DS_Store

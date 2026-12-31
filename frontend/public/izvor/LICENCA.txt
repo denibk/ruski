@@ -1,0 +1,4 @@
+Podaci u ovom folderu su izvedeni iz projekta OpenRussian (https://en.openrussian.org),
+preuzetog sa https://github.com/Badestrand/russian-dictionary
+Licenca: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Izmene: drugačiji zapis akcenta, izdvojeni oblici, nekoliko ispravljenih grešaka.
